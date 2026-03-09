@@ -279,15 +279,17 @@
            SIGNAL CARD (orange)
            ============================================ */
         .signal-card {
-            background: var(--color-accent);
+            background: var(--color-bg-card);
+            border: 1.5px solid var(--color-border);
             border-radius: var(--radius-lg);
             padding: clamp(1.25rem, 2.5vw, 2.5rem);
-            color: var(--color-on-accent);
+            color: var(--color-text-primary);
             position: relative;
             overflow: hidden;
+            box-shadow: var(--primitive-card-shadow);
         }
-        .signal-card h2, .signal-card h3 { color: var(--text-on-card); }
-        .signal-card p, .signal-card li { color: rgba(255,255,255,0.8); }
+        .signal-card h2, .signal-card h3 { color: var(--color-text-primary); }
+        .signal-card p, .signal-card li { color: var(--color-text-secondary); }
 
         /* ============================================
            PRIMITIVES GRID
@@ -318,7 +320,7 @@
             margin-bottom: clamp(0.25rem, 0.6vh, 0.6rem);
         }
         .primitive-card h3 {
-            font-size: clamp(0.8rem, 1.4vw, 1.05rem);
+            font-size: clamp(1rem, 1.8vw, 1.4rem);
             font-weight: 700;
             margin-bottom: clamp(0.15rem, 0.4vh, 0.4rem);
             text-transform: none;
@@ -617,27 +619,27 @@
            ============================================ */
         .file-tree {
             font-family: 'Outfit', monospace;
-            font-size: clamp(0.6rem, 0.9vw, 0.78rem);
-            line-height: 1.7;
-            color: rgba(255,255,255,0.75);
+            font-size: clamp(0.85rem, 1.3vw, 1.05rem);
+            line-height: 1.9;
+            color: var(--color-text-secondary);
         }
         .file-tree-title {
             font-family: var(--font-display);
-            font-size: clamp(0.75rem, 1.1vw, 0.95rem);
-            color: var(--text-on-card);
+            font-size: clamp(1rem, 1.5vw, 1.2rem);
+            color: var(--color-text-primary);
             margin-bottom: clamp(0.5rem, 0.9vh, 0.75rem);
             text-transform: uppercase;
         }
         .file-tree-row { display: flex; gap: 0.5em; align-items: baseline; }
         .file-tree-row.indent { padding-left: 1.2em; }
-        .file-tree-name { color: rgba(255,255,255,0.9); font-weight: 600; min-width: 8em; }
-        .file-tree-desc { color: rgba(255,255,255,0.55); }
+        .file-tree-name { color: var(--color-text-primary); font-weight: 600; min-width: 8em; }
+        .file-tree-desc { color: var(--color-text-secondary); }
         .file-tree-footer {
             margin-top: clamp(0.5rem, 0.8vh, 0.75rem);
             font-size: clamp(0.6rem, 0.85vw, 0.75rem);
-            font-weight: 600;
-            color: rgba(255,255,255,0.75);
-            border-top: 1px solid rgba(255,255,255,0.2);
+            font-weight: 700;
+            color: var(--color-accent);
+            border-top: 1px solid var(--color-border);
             padding-top: clamp(0.35rem, 0.6vh, 0.5rem);
         }
 
@@ -793,9 +795,9 @@
            ============================================ */
         .title-hero-img {
             position: absolute;
-            top: clamp(1.5rem, 4vh, 3rem);
-            right: clamp(1.5rem, 4vw, 4rem);
-            width: clamp(180px, 30vw, 420px);
+            top: clamp(1rem, 2vh, 2rem);
+            right: clamp(1rem, 2vw, 2rem);
+            width: clamp(280px, 45vw, 620px);
             height: auto;
             object-fit: contain;
             z-index: 1;
@@ -862,6 +864,189 @@
         strong {
             color: var(--color-text-primary);
         }
+
+        /* ============================================
+           GHOST BROWSER ANIMATION
+           ============================================ */
+        .ghost-browser {
+            position: relative;
+            width: min(100%, 420px);
+            background: #f5f5f3;
+            border-radius: 10px;
+            border: 1.5px solid #e0e0de;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+        .ghost-chrome {
+            background: #eeede9;
+            padding: 8px 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid #e0e0de;
+        }
+        .ghost-dots { display:flex; gap:5px; }
+        .ghost-dots span {
+            width: 9px; height: 9px;
+            border-radius: 50%;
+            background: #d4d4d0;
+        }
+        .ghost-bar {
+            flex:1; height:16px;
+            background: #ddddd9;
+            border-radius: 4px;
+        }
+        .ghost-viewport {
+            position: relative;
+            height: clamp(180px, 28vh, 260px);
+            overflow: hidden;
+        }
+        .ghost-page {
+            position: absolute;
+            inset: 0;
+            padding: 14px;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        .ghost-page-1 { animation: ghostPage 16s infinite 0s; }
+        .ghost-page-2 { animation: ghostPage 16s infinite 4s; }
+        .ghost-page-3 { animation: ghostPage 16s infinite 8s; }
+        .ghost-page-4 { animation: ghostPage 16s infinite 12s; }
+
+        @keyframes ghostPage {
+            0%    { opacity: 0; }
+            5%    { opacity: 1; }
+            20%   { opacity: 1; }
+            25%   { opacity: 0; }
+            100%  { opacity: 0; }
+        }
+
+        .ghost-row {
+            background: #ddddd9;
+            border-radius: 4px;
+            display: block;
+        }
+        .w100 { width: 100%; }
+        .w95  { width: 95%; }
+        .w90  { width: 90%; }
+        .w80  { width: 80%; }
+        .w70  { width: 70%; }
+        .w60  { width: 60%; }
+        .w40  { width: 40%; }
+        .w30  { width: 30%; }
+        .w20  { width: 20%; }
+        .h60  { height: 60px; }
+        .h40  { height: 40px; }
+        .h14  { height: 14px; }
+        .h12  { height: 12px; }
+        .h10  { height: 10px; }
+        .h8   { height: 8px; }
+
+        /* Cursor */
+        .ghost-cursor {
+            position: absolute;
+            width: 14px; height: 14px;
+            background: rgba(0,0,0,0.7);
+            border-radius: 0 50% 50% 50%;
+            clip-path: polygon(0 0, 100% 40%, 45% 55%, 55% 100%, 35% 100%, 25% 60%, 0 75%);
+            pointer-events: none;
+            animation: ghostCursor 16s infinite;
+            z-index: 10;
+        }
+        @keyframes ghostCursor {
+            0%   { top: 40%; left: 50%; }
+            8%   { top: 25%; left: 65%; }
+            12%  { top: 25%; left: 65%; }
+            18%  { top: 55%; left: 30%; }
+            25%  { top: 30%; left: 45%; }
+            33%  { top: 45%; left: 70%; }
+            38%  { top: 45%; left: 70%; }
+            45%  { top: 20%; left: 35%; }
+            50%  { top: 60%; left: 55%; }
+            58%  { top: 35%; left: 25%; }
+            63%  { top: 35%; left: 25%; }
+            70%  { top: 50%; left: 60%; }
+            75%  { top: 30%; left: 50%; }
+            83%  { top: 45%; left: 40%; }
+            88%  { top: 45%; left: 40%; }
+            95%  { top: 55%; left: 65%; }
+            100% { top: 40%; left: 50%; }
+        }
+
+        /* Click ripple */
+        .ghost-demo { width: 100%; }
+        .h35 { height: 35px; }
+        .h50 { height: 50px; }
+        .h16 { height: 16px; }
+        .h20 { height: 20px; }
+        .h24 { height: 24px; }
+        .h6  { height: 6px; }
+
+        /* Demo page animations (12s loop, 3 pages × 4s each) */
+        .ghost-demo-page-1 { animation: ghostPage3 12s infinite 0s; }
+        .ghost-demo-page-2 { animation: ghostPage3 12s infinite 4s; }
+        .ghost-demo-page-3 { animation: ghostPage3 12s infinite 8s; }
+        @keyframes ghostPage3 {
+            0%   { opacity: 0; }
+            5%   { opacity: 1; }
+            28%  { opacity: 1; }
+            33%  { opacity: 0; }
+            100% { opacity: 0; }
+        }
+
+        /* Demo cursors — offset so they don't sync with the main browser cursor */
+        .ghost-cursor-d1 { animation: ghostCursorD1 12s infinite; }
+        .ghost-cursor-d2 { animation: ghostCursorD2 12s infinite; }
+        .ghost-cursor-d3 { animation: ghostCursorD3 12s infinite; }
+        @keyframes ghostCursorD1 {
+            0%  { top:40%; left:50%; } 8%  { top:30%; left:60%; } 20% { top:55%; left:35%; }
+            33% { top:25%; left:50%; } 45% { top:50%; left:70%; } 58% { top:35%; left:30%; }
+            70% { top:60%; left:55%; } 83% { top:30%; left:45%; } 100%{ top:40%; left:50%; }
+        }
+        @keyframes ghostCursorD2 {
+            0%  { top:45%; left:55%; } 8%  { top:20%; left:40%; } 20% { top:60%; left:65%; }
+            33% { top:35%; left:30%; } 45% { top:50%; left:60%; } 58% { top:25%; left:55%; }
+            70% { top:55%; left:35%; } 83% { top:40%; left:70%; } 100%{ top:45%; left:55%; }
+        }
+        @keyframes ghostCursorD3 {
+            0%  { top:35%; left:45%; } 8%  { top:55%; left:30%; } 20% { top:25%; left:60%; }
+            33% { top:50%; left:50%; } 45% { top:30%; left:35%; } 58% { top:60%; left:65%; }
+            70% { top:40%; left:25%; } 83% { top:45%; left:60%; } 100%{ top:35%; left:45%; }
+        }
+
+        .ghost-ripple-d1 { animation: ghostRippleD 12s infinite 1.5s; }
+        .ghost-ripple-d2 { animation: ghostRippleD 12s infinite 2s; }
+        .ghost-ripple-d3 { animation: ghostRippleD 12s infinite 0.5s; }
+        @keyframes ghostRippleD {
+            0%,9%,34%,67%,100% { transform:scale(0); opacity:0; }
+            10% { transform:scale(0); opacity:1; }
+            13% { transform:scale(1.8); opacity:0; }
+            35% { transform:scale(0); opacity:1; }
+            38% { transform:scale(1.8); opacity:0; }
+            68% { transform:scale(0); opacity:1; }
+            71% { transform:scale(1.8); opacity:0; }
+        }
+
+        .ghost-ripple {
+            position: absolute;
+            width: 24px; height: 24px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,77,77,0.7);
+            pointer-events: none;
+            z-index: 9;
+            animation: ghostRipple 16s infinite;
+        }
+        @keyframes ghostRipple {
+            0%,7%,17%,24%,36%,49%,62%,74%,87%,100% { transform: scale(0); opacity: 0; }
+            8%  { top: calc(25% - 12px); left: calc(65% - 12px); transform: scale(0); opacity: 1; }
+            11% { top: calc(25% - 12px); left: calc(65% - 12px); transform: scale(1.8); opacity: 0; }
+            37% { top: calc(45% - 12px); left: calc(70% - 12px); transform: scale(0); opacity: 1; }
+            40% { top: calc(45% - 12px); left: calc(70% - 12px); transform: scale(1.8); opacity: 0; }
+            62% { top: calc(35% - 12px); left: calc(25% - 12px); transform: scale(0); opacity: 1; }
+            65% { top: calc(35% - 12px); left: calc(25% - 12px); transform: scale(1.8); opacity: 0; }
+            87% { top: calc(45% - 12px); left: calc(40% - 12px); transform: scale(0); opacity: 1; }
+            90% { top: calc(45% - 12px); left: calc(40% - 12px); transform: scale(1.8); opacity: 0; }
+        }
     </style>
 </head>
 <body>
@@ -879,7 +1064,7 @@
 <section class="slide title-slide" data-slide="0">
     <div class="ambient-glow glow-orange"></div>
 
-    <img src="images/slide1-final.jpg" class="title-hero-img reveal-scale" alt="OpenClaw AI assistant illustration">
+    <img src="images/slide1-openclaw.jpg" class="title-hero-img reveal-scale" alt="OpenClaw AI assistant illustration">
 
     <div class="slide-content">
         <p class="subtitle reveal" style="margin-bottom: clamp(0.5rem, 1vh, 1rem);">Maven Workshop</p>
@@ -901,18 +1086,17 @@
 
             <!-- LEFT -->
             <div>
-                <h2 class="reveal">Your AI<br>assistant<br>is broken</h2>
+                <h2 class="reveal">Your AI is stuck<br>in browser tabs<br>and mobile apps</h2>
                 <ul class="content-list" style="margin-top: clamp(1.25rem, 2.5vh, 2rem);">
-                    <li class="reveal">You open a tab, type a prompt, wait, copy-paste the output</li>
-                    <li class="reveal">Every session starts from zero — no memory, no context</li>
-                    <li class="reveal">It can't actually <em>do</em> anything on your behalf</li>
+                    <li class="reveal">Every session starts from scratch — open a tab, write context, copy-paste results</li>
+                    <li class="reveal">It can't actually do anything on your behalf</li>
                     <li class="reveal">You're the middleware between AI and your work</li>
                 </ul>
             </div>
 
             <!-- RIGHT -->
             <div style="display:flex; align-items:center; justify-content:center;">
-                <img src="images/slide2-final.jpg" class="slide-img reveal-scale" alt="Overwhelmed by AI tabs illustration" style="max-width:100%; max-height: min(55vh, 420px); object-fit:contain; border-radius: clamp(8px,1.5vw,16px);">
+                <img src="images/v2-slide2.jpg" class="slide-img reveal-scale" alt="Overwhelmed by AI tabs illustration" style="max-width:100%; max-height: min(55vh, 420px); object-fit:contain; border-radius: clamp(8px,1.5vw,16px);">
             </div>
 
         </div>
@@ -939,7 +1123,7 @@
 
             <!-- RIGHT: Phone image -->
             <div style="display:flex; align-items:center; justify-content:center;">
-                <img src="images/slide3-final.jpg" class="slide-img reveal-scale" alt="OpenClaw chat on phone" style="max-height: min(65vh, 480px); width:auto; object-fit:contain;">
+                <img src="images/slide2-commands-white.jpg" class="slide-img reveal-scale" alt="OpenClaw chat on phone" style="max-height: min(65vh, 480px); width:auto; object-fit:contain;">
             </div>
 
         </div>
@@ -954,77 +1138,18 @@
     <span class="section-number">03</span>
 
     <div class="slide-content">
-        <h2 class="reveal">Two old things.<br>One new<br>combination.</h2>
+        <div class="card-layout">
 
-        <div class="insight-diagram reveal-scale">
-
-            <!-- Box 1: Coding Agent -->
-            <div class="insight-box">
-                <div class="insight-box-title">Coding Agent</div>
-                <div class="insight-box-item">⚡ Terminal access</div>
-                <div class="insight-box-item">📁 File system</div>
-                <div class="insight-box-item">🌐 Browser control</div>
-                <div class="insight-box-item">🔧 Run scripts</div>
-                <div class="insight-box-item">📦 Install packages</div>
+            <!-- LEFT -->
+            <div>
+                <h2 class="reveal">Two old things.<br>One new<br>combination.</h2>
             </div>
 
-            <div class="insight-operator">+</div>
-
-            <!-- Box 2: Messaging UX -->
-            <div class="insight-box">
-                <div class="insight-box-title">Messaging UX</div>
-                <div class="insight-box-item">💬 Voice notes</div>
-                <div class="insight-box-item">📸 Photo sharing</div>
-                <div class="insight-box-item">🔁 Reply threads</div>
-                <div class="insight-box-item">👥 Group chats</div>
-                <div class="insight-box-item">📱 Any device</div>
+            <!-- RIGHT -->
+            <div style="display:flex; align-items:center; justify-content:center;">
+                <img src="images/slide3-diagram.jpg" class="slide-img reveal-scale" alt="Agent Capabilities × Chat App UX = OpenClaw" style="max-width:100%; max-height: min(65vh, 500px); object-fit:contain; border-radius: clamp(8px,1.5vw,16px);">
             </div>
 
-            <div class="insight-operator">=</div>
-
-            <!-- Box 3: OpenClaw (orange) -->
-            <div class="insight-result">
-                <div class="insight-result-title">OpenClaw</div>
-                <div class="insight-result-sub">An AI that lives in your chat and does real work on your machine</div>
-            </div>
-
-        </div>
-
-        <p class="insight-caption reveal">5 billion people already know how to use a messaging app. The interface was already solved.</p>
-    </div>
-</section>
-
-
-<!-- ================================================
-     SLIDE 5 — UNDER THE HOOD (04)
-     ================================================ -->
-<section class="slide" data-slide="4">
-    <div class="ambient-glow glow-deep"></div>
-    <span class="section-number">04</span>
-
-    <div class="slide-content">
-        <h2 class="reveal" style="margin-bottom: clamp(0.5rem, 1vh, 0.75rem);">Under the hood</h2>
-        <div class="primitives-grid">
-            <div class="primitive-card reveal">
-                <div class="icon">🖥️</div>
-                <h3>It's a server on your machine</h3>
-                <p>Persistent process with access to your files, terminal, and local tools. Just like you sitting at your desk.</p>
-            </div>
-            <div class="primitive-card reveal">
-                <div class="icon">⚡</div>
-                <h3>Always-on agent</h3>
-                <p>Claude Code running 24/7. Executes code, installs packages, runs scripts. No confirmation dialogs.</p>
-            </div>
-            <div class="primitive-card reveal">
-                <div class="icon">🌐</div>
-                <h3>Full browser access</h3>
-                <p>Real Chromium instance. Navigate, click, screenshot, fill forms, log into sites, scrape anything.</p>
-            </div>
-            <div class="primitive-card reveal">
-                <div class="icon">💬</div>
-                <h3>Chat is the interface</h3>
-                <p>WhatsApp, Signal, Telegram, Discord. Chat is just the remote control. The machine does the work.</p>
-            </div>
         </div>
     </div>
 </section>
@@ -1038,29 +1163,23 @@
 
     <div class="slide-content">
         <h2 class="reveal">The Primitives</h2>
-        <p class="reveal" style="max-width: 50ch; margin-top: clamp(0.3rem, 0.5vh, 0.4rem);">
-            Four building blocks that make OpenClaw actually useful — not just chatty.
-        </p>
+
         <div class="primitives-grid">
             <div class="primitive-card reveal">
                 <div class="icon">💬</div>
                 <h3>Sessions</h3>
-                <p>Persistent conversations with memory. Knows your preferences, past decisions, project state. No more re-explaining.</p>
             </div>
             <div class="primitive-card reveal">
                 <div class="icon">🌐</div>
                 <h3>Browser Use</h3>
-                <p>Open a real browser, navigate sites, fill forms, scrape data, take screenshots. Full web autonomy.</p>
             </div>
             <div class="primitive-card reveal">
                 <div class="icon">⚡</div>
                 <h3>Skills</h3>
-                <p>Reusable instruction sets. Like giving your AI an SOP. Same quality, every time, forever.</p>
             </div>
             <div class="primitive-card reveal">
                 <div class="icon">⏰</div>
                 <h3>Cron Jobs</h3>
-                <p>Schedule recurring tasks. Runs while you sleep. Reports back when done.</p>
             </div>
         </div>
     </div>
@@ -1080,12 +1199,7 @@
             <div>
                 <p class="subtitle reveal">Primitive 01</p>
                 <h2 class="reveal" style="margin-top: clamp(0.2rem, 0.4vh, 0.4rem);">Sessions</h2>
-                <ul class="content-list">
-                    <li class="reveal">Every chat thread is a session with persistent memory</li>
-                    <li class="reveal">Reads your long-term knowledge base + today's context at session start</li>
-                    <li class="reveal">Knows your preferences, past decisions, current projects</li>
-                    <li class="reveal">Works across Signal, WhatsApp, Telegram, web — same brain</li>
-                </ul>
+                <p class="reveal" style="margin-top: clamp(0.75rem, 1.5vh, 1.25rem); max-width: 36ch; line-height: 1.65;">Every session loads your full history — who you are, how you work, what you're building. No re-explaining. Ever.</p>
             </div>
 
             <!-- RIGHT: File tree card -->
@@ -1105,6 +1219,10 @@
                         <span class="file-tree-desc">who you are</span>
                     </div>
                     <div class="file-tree-row">
+                        <span class="file-tree-name">📁 AGENTS.md</span>
+                        <span class="file-tree-desc">rules + workspace</span>
+                    </div>
+                    <div class="file-tree-row">
                         <span class="file-tree-name">📁 memory/</span>
                         <span class="file-tree-desc"></span>
                     </div>
@@ -1113,7 +1231,7 @@
                         <span class="file-tree-desc">today's context</span>
                     </div>
                 </div>
-                <div class="file-tree-footer">= Talks to you like someone who already knows you</div>
+
             </div>
 
         </div>
@@ -1135,35 +1253,24 @@
                 <p class="subtitle reveal">Primitive 02</p>
                 <h2 class="reveal" style="margin-top: clamp(0.2rem, 0.4vh, 0.4rem);">Skills</h2>
                 <ul class="content-list">
-                    <li class="reveal">Skills are markdown files — plain text SOPs your AI reads and follows</li>
-                    <li class="reveal">Deterministic: same input, same quality output, every time</li>
-                    <li class="reveal">Composable: skills call other skills. Your AI compounds.</li>
-                    <li class="reveal">Eric's 70 skills are public on GitHub</li>
+                    <li class="reveal">Plain text workflow files your AI reads and follows</li>
+                    <li class="reveal">The name and description of every skill is loaded into memory</li>
                 </ul>
+                <p class="reveal" style="margin-top: clamp(1rem, 2vh, 1.5rem);">
+                    <a href="https://github.com/exiao/clawd/tree/main/skills" target="_blank" rel="noopener" style="color: var(--color-accent); font-weight: 700; font-size: var(--body-size); text-decoration: none; border-bottom: 2px solid var(--color-accent-light);">github.com/exiao/clawd →</a>
+                </p>
             </div>
 
-            <!-- RIGHT: Two stacked skill cards -->
-            <div class="skill-cards-stack reveal-scale">
-
-                <div class="skill-card">
-                    <div class="skill-card-title">Eric's skills</div>
-                    <div class="skill-card-code">deploy-bloom         <span class="arrow">→</span> runs full deploy pipeline
-fix-sentry-issues    <span class="arrow">→</span> scans prod, opens PRs
-market-daily-briefing <span class="arrow">→</span> 10am Signal + tweet
-content-pipeline     <span class="arrow">→</span> research → draft → publish
-tweet-ideas          <span class="arrow">→</span> 10-20 tweets from a topic
-video-production     <span class="arrow">→</span> animations + reels</div>
+            <!-- RIGHT: Skills image carousel -->
+            <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap: 0.75rem;" id="skillsCarousel">
+                <div style="position:relative; width:100%;">
+                    <img id="skillsImg" src="images/slide7-skills.jpg" class="slide-img reveal-scale" alt="Skills diagram" style="max-width:100%; max-height: min(60vh, 440px); object-fit:contain; border-radius: clamp(8px,1.5vw,16px);">
                 </div>
-
-                <div class="skill-card">
-                    <div class="skill-card-title">Skill anatomy</div>
-                    <div class="skill-card-code">/skills/deploy-bloom/SKILL.md
-<span class="arrow">→</span> confirms version with Eric
-<span class="arrow">→</span> runs bloom-updater pipeline
-<span class="arrow">→</span> runs QA gates
-<span class="arrow">→</span> reports status to Signal</div>
+                <div style="display:flex; align-items:center; gap: 1rem; font-size: 0.8rem; color: var(--color-text-muted); font-weight: 600;">
+                    <span style="cursor:pointer; font-size:1.1rem; color:var(--color-accent);" onclick="skillsNav(-1)">←</span>
+                    <span id="skillsCounter">1 / 2</span>
+                    <span style="cursor:pointer; font-size:1.1rem; color:var(--color-accent);" onclick="skillsNav(1)">→</span>
                 </div>
-
             </div>
 
         </div>
@@ -1185,33 +1292,78 @@ video-production     <span class="arrow">→</span> animations + reels</div>
                 <p class="subtitle reveal">Primitive 03</p>
                 <h2 class="reveal" style="margin-top: clamp(0.2rem, 0.4vh, 0.4rem);">Browser Use</h2>
                 <ul class="content-list">
-                    <li class="reveal">OpenClaw controls a full Chromium browser — same as you would</li>
-                    <li class="reveal">Navigate, click, fill forms, take screenshots, extract data</li>
-                    <li class="reveal">Logs into sites, monitors pages, scrapes anything public</li>
-                    <li class="reveal">Reports findings directly to your chat</li>
+                    <li class="reveal">Controls a full web browser</li>
+                    <li class="reveal">Visit pages, fill out forms, click buttons, analyze results, scrape data</li>
+                    <li class="reveal">If you trust it, it can login as you</li>
                 </ul>
+                <div class="reveal" style="margin-top: clamp(0.75rem, 1.5vh, 1.25rem); display:flex; flex-direction:column; gap: 0.4rem;">
+                    <p style="font-size: var(--small-size); color: var(--color-text-muted); font-style: italic;">"Check Product Hunt for trending AI tools"</p>
+                    <p style="font-size: var(--small-size); color: var(--color-text-muted); font-style: italic;">"Screenshot the Bloom App Store page and tell me what to fix"</p>
+                </div>
             </div>
 
-            <!-- RIGHT: Two stacked cards -->
-            <div class="skill-cards-stack reveal-scale">
-
-                <div class="skill-card">
-                    <div class="skill-card-title">Research</div>
-                    <div class="skill-card-code">"Check Product Hunt for trending AI tools"
-<span class="arrow">→</span> opens browser
-<span class="arrow">→</span> scrapes top 10
-<span class="arrow">→</span> sends summary in chat</div>
+            <!-- RIGHT: Ghost browser animation -->
+            <div class="reveal-scale" style="display:flex; align-items:center; justify-content:center; height:100%;">
+                <div class="ghost-browser">
+                    <!-- Chrome -->
+                    <div class="ghost-chrome">
+                        <div class="ghost-dots"><span></span><span></span><span></span></div>
+                        <div class="ghost-bar"></div>
+                    </div>
+                    <!-- Pages -->
+                    <div class="ghost-viewport">
+                        <div class="ghost-page ghost-page-1">
+                            <div class="ghost-row w80 h12"></div>
+                            <div class="ghost-row w60 h8" style="margin-top:8px"></div>
+                            <div class="ghost-row w100 h60" style="margin-top:12px"></div>
+                            <div class="ghost-row w40 h10" style="margin-top:10px"></div>
+                        </div>
+                        <div class="ghost-page ghost-page-2">
+                            <div style="display:grid;grid-template-columns:1fr 2fr;gap:8px;height:100%">
+                                <div style="display:flex;flex-direction:column;gap:6px">
+                                    <div class="ghost-row w100 h10"></div>
+                                    <div class="ghost-row w80 h10"></div>
+                                    <div class="ghost-row w90 h10"></div>
+                                    <div class="ghost-row w70 h10"></div>
+                                </div>
+                                <div style="display:flex;flex-direction:column;gap:6px">
+                                    <div class="ghost-row w100 h12"></div>
+                                    <div class="ghost-row w90 h8"></div>
+                                    <div class="ghost-row w100 h8"></div>
+                                    <div class="ghost-row w80 h8"></div>
+                                    <div class="ghost-row w95 h8"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="ghost-page ghost-page-3">
+                            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px">
+                                <div class="ghost-row w100 h40"></div>
+                                <div class="ghost-row w100 h40"></div>
+                                <div class="ghost-row w100 h40"></div>
+                                <div class="ghost-row w100 h40"></div>
+                                <div class="ghost-row w100 h40"></div>
+                                <div class="ghost-row w100 h40"></div>
+                            </div>
+                        </div>
+                        <div class="ghost-page ghost-page-4">
+                            <div class="ghost-row w70 h14"></div>
+                            <div style="display:flex;gap:8px;margin-top:8px">
+                                <div class="ghost-row w30 h8"></div>
+                                <div class="ghost-row w30 h8"></div>
+                                <div class="ghost-row w20 h8"></div>
+                            </div>
+                            <div class="ghost-row w100 h8" style="margin-top:10px"></div>
+                            <div class="ghost-row w100 h8" style="margin-top:4px"></div>
+                            <div class="ghost-row w100 h8" style="margin-top:4px"></div>
+                            <div class="ghost-row w80 h8" style="margin-top:4px"></div>
+                            <div class="ghost-row w100 h8" style="margin-top:4px"></div>
+                        </div>
+                    </div>
+                    <!-- Cursor -->
+                    <div class="ghost-cursor"></div>
+                    <!-- Click ripple -->
+                    <div class="ghost-ripple"></div>
                 </div>
-
-                <div class="skill-card">
-                    <div class="skill-card-title">Review</div>
-                    <div class="skill-card-code">"Screenshot the Bloom App Store page
- and tell me what to fix"
-<span class="arrow">→</span> navigates App Store
-<span class="arrow">→</span> captures screenshot
-<span class="arrow">→</span> analysis delivered</div>
-                </div>
-
             </div>
 
         </div>
@@ -1299,9 +1451,34 @@ video-production     <span class="arrow">→</span> animations + reels</div>
     <div class="ambient-glow glow-center"></div>
     <div class="slide-content">
         <div class="demo-badge reveal">Live Demo 01</div>
-        <h2 class="reveal">Skills creating<br>animations +<br>compelling content</h2>
-        <p class="demo-subtitle reveal">video-production + visual-design — from a text prompt to a rendered asset</p>
-        <img src="images/slide11-final.jpg" class="reveal" alt="Vending machine content generation" style="max-width: min(70vw, 600px); max-height: min(38vh, 280px); object-fit:contain; border-radius: clamp(8px,1.5vw,16px); margin-top: clamp(1rem,2vh,1.5rem);">
+        <h2 class="reveal">Text prompt →<br>animated video<br>asset</h2>
+        <p class="demo-subtitle reveal">Watch for: the skill invoked by name, then the rendered file delivered to chat.</p>
+        <div class="reveal" style="margin-top: clamp(1rem,2vh,1.5rem); width: min(70vw, 560px);">
+            <div class="ghost-browser ghost-demo">
+                <div class="ghost-chrome"><div class="ghost-dots"><span></span><span></span><span></span></div><div class="ghost-bar"></div></div>
+                <div class="ghost-viewport" style="height: clamp(140px,22vh,200px);">
+                    <div class="ghost-page ghost-demo-page-1">
+                        <div class="ghost-row w70 h12"></div><div class="ghost-row w50 h8" style="margin-top:6px"></div>
+                        <div class="ghost-row w100 h8" style="margin-top:10px"></div><div class="ghost-row w95 h8" style="margin-top:4px"></div>
+                        <div class="ghost-row w90 h8" style="margin-top:4px"></div><div class="ghost-row w80 h8" style="margin-top:4px"></div>
+                    </div>
+                    <div class="ghost-page ghost-demo-page-2">
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+                            <div class="ghost-row w100 h50"></div><div class="ghost-row w100 h50"></div>
+                            <div class="ghost-row w80 h8"></div><div class="ghost-row w70 h8"></div>
+                        </div>
+                    </div>
+                    <div class="ghost-page ghost-demo-page-3">
+                        <div class="ghost-row w60 h14"></div>
+                        <div class="ghost-row w100 h8" style="margin-top:8px"></div><div class="ghost-row w100 h8" style="margin-top:4px"></div>
+                        <div class="ghost-row w75 h8" style="margin-top:4px"></div>
+                        <div class="ghost-row w40 h24" style="margin-top:8px;background:var(--color-accent-light)"></div>
+                    </div>
+                </div>
+                <div class="ghost-cursor ghost-cursor-d1"></div>
+                <div class="ghost-ripple ghost-ripple-d1"></div>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -1315,7 +1492,38 @@ video-production     <span class="arrow">→</span> animations + reels</div>
         <div class="demo-badge reveal">Live Demo 02</div>
         <h2 class="reveal">Build a website<br>on the fly</h2>
         <p class="demo-subtitle reveal">One message → interactive page → live link delivered to chat</p>
-        <img src="images/slide12-final.jpg" class="reveal" alt="Magic website creation illustration" style="max-width: min(70vw, 600px); max-height: min(40vh, 300px); object-fit:contain; border-radius: clamp(8px,1.5vw,16px); margin-top: clamp(1rem,2vh,1.5rem);">
+        <div class="reveal" style="margin-top: clamp(1rem,2vh,1.5rem); width: min(70vw, 560px);">
+            <div class="ghost-browser ghost-demo">
+                <div class="ghost-chrome"><div class="ghost-dots"><span></span><span></span><span></span></div><div class="ghost-bar" style="background:#c8e6c9;"></div></div>
+                <div class="ghost-viewport" style="height: clamp(140px,22vh,200px);">
+                    <div class="ghost-page ghost-demo-page-1">
+                        <div class="ghost-row w80 h16" style="background:#c8e6c9;"></div>
+                        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:8px">
+                            <div class="ghost-row w100 h35"></div><div class="ghost-row w100 h35"></div><div class="ghost-row w100 h35"></div>
+                        </div>
+                    </div>
+                    <div class="ghost-page ghost-demo-page-2">
+                        <div style="display:grid;grid-template-columns:200px 1fr;gap:8px;height:100%">
+                            <div style="display:flex;flex-direction:column;gap:5px">
+                                <div class="ghost-row w100 h10"></div><div class="ghost-row w80 h10"></div>
+                                <div class="ghost-row w90 h10"></div><div class="ghost-row w70 h10"></div>
+                            </div>
+                            <div style="display:flex;flex-direction:column;gap:5px">
+                                <div class="ghost-row w100 h14" style="background:#c8e6c9;"></div>
+                                <div class="ghost-row w100 h8"></div><div class="ghost-row w90 h8"></div><div class="ghost-row w80 h8"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ghost-page ghost-demo-page-3">
+                        <div class="ghost-row w60 h12" style="background:#c8e6c9;"></div>
+                        <div class="ghost-row w100 h8" style="margin-top:8px"></div><div class="ghost-row w100 h8" style="margin-top:4px"></div><div class="ghost-row w85 h8" style="margin-top:4px"></div>
+                        <div class="ghost-row w30 h20" style="margin-top:8px;background:#c8e6c9;"></div>
+                    </div>
+                </div>
+                <div class="ghost-cursor ghost-cursor-d2"></div>
+                <div class="ghost-ripple ghost-ripple-d2"></div>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -1327,9 +1535,35 @@ video-production     <span class="arrow">→</span> animations + reels</div>
     <div class="ambient-glow glow-center"></div>
     <div class="slide-content">
         <div class="demo-badge reveal">Live Demo 03</div>
-        <h2 class="reveal">Summarize<br>my Twitter<br>feed</h2>
-        <p class="demo-subtitle reveal">Browser use + curation — OpenClaw reads Twitter so you don't have to</p>
-        <img src="images/slide13-final.jpg" class="reveal" alt="Social media into clean digest" style="max-width: min(70vw, 600px); max-height: min(38vh, 280px); object-fit:contain; border-radius: clamp(8px,1.5vw,16px); margin-top: clamp(1rem,2vh,1.5rem);">
+        <h2 class="reveal">Monitor your<br>competitive<br>landscape</h2>
+        <p class="demo-subtitle reveal">OpenClaw reads the web, distills what matters, delivers a summary to chat.</p>
+        <div class="reveal" style="margin-top: clamp(1rem,2vh,1.5rem); width: min(70vw, 560px);">
+            <div class="ghost-browser ghost-demo">
+                <div class="ghost-chrome"><div class="ghost-dots"><span></span><span></span><span></span></div><div class="ghost-bar"></div></div>
+                <div class="ghost-viewport" style="height: clamp(140px,22vh,200px);">
+                    <div class="ghost-page ghost-demo-page-1">
+                        <div style="display:flex;flex-direction:column;gap:8px">
+                            <div style="display:flex;gap:8px;align-items:center"><div class="ghost-row w20 h20" style="border-radius:50%;flex-shrink:0"></div><div style="flex:1"><div class="ghost-row w80 h8"></div><div class="ghost-row w60 h6" style="margin-top:4px"></div></div></div>
+                            <div style="display:flex;gap:8px;align-items:center"><div class="ghost-row w20 h20" style="border-radius:50%;flex-shrink:0"></div><div style="flex:1"><div class="ghost-row w70 h8"></div><div class="ghost-row w50 h6" style="margin-top:4px"></div></div></div>
+                            <div style="display:flex;gap:8px;align-items:center"><div class="ghost-row w20 h20" style="border-radius:50%;flex-shrink:0"></div><div style="flex:1"><div class="ghost-row w90 h8"></div><div class="ghost-row w65 h6" style="margin-top:4px"></div></div></div>
+                        </div>
+                    </div>
+                    <div class="ghost-page ghost-demo-page-2">
+                        <div class="ghost-row w50 h10"></div>
+                        <div class="ghost-row w100 h8" style="margin-top:8px"></div><div class="ghost-row w95 h8" style="margin-top:4px"></div>
+                        <div class="ghost-row w100 h8" style="margin-top:4px"></div><div class="ghost-row w70 h8" style="margin-top:4px"></div>
+                    </div>
+                    <div class="ghost-page ghost-demo-page-3">
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+                            <div style="display:flex;flex-direction:column;gap:5px"><div class="ghost-row w100 h10"></div><div class="ghost-row w80 h8"></div><div class="ghost-row w90 h8"></div></div>
+                            <div style="display:flex;flex-direction:column;gap:5px"><div class="ghost-row w100 h10"></div><div class="ghost-row w70 h8"></div><div class="ghost-row w85 h8"></div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="ghost-cursor ghost-cursor-d3"></div>
+                <div class="ghost-ripple ghost-ripple-d3"></div>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -1343,10 +1577,9 @@ video-production     <span class="arrow">→</span> animations + reels</div>
     <div class="slide-content">
         <h2 class="reveal">Why this<br>matters for PMs</h2>
         <ul class="content-list" style="margin-top: clamp(1.25rem, 2.5vh, 2rem); max-width: 640px;">
-            <li class="reveal"><strong>Prototype faster</strong> — from idea to clickable in minutes, not sprint cycles</li>
+            <li class="reveal"><strong>Prototype faster</strong> — idea to clickable in minutes, not sprint cycles. Your AI gets better the more you use it.</li>
             <li class="reveal"><strong>Automate the grind</strong> — status updates, metric pulls, competitive monitoring on autopilot</li>
             <li class="reveal"><strong>Stay in flow</strong> — fire off tasks from your phone, context-switch back to the meeting</li>
-            <li class="reveal"><strong>Compound leverage</strong> — skills build on skills. Your AI gets more capable the more you use it.</li>
             <li class="reveal"><strong>Ship what you never had eng bandwidth for</strong> — that internal tool? Now you can build it.</li>
         </ul>
     </div>
@@ -1365,22 +1598,18 @@ video-production     <span class="arrow">→</span> animations + reels</div>
             <div class="primitive-card reveal">
                 <div class="icon">1️⃣</div>
                 <h3>Install</h3>
-                <p><code style="background: var(--color-bg-card); padding: 0.1em 0.4em; border-radius: 4px; font-size: 0.9em; color: var(--color-text-primary);">npm install -g clawdbot</code><br>Works on Mac and Linux.</p>
             </div>
             <div class="primitive-card reveal">
                 <div class="icon">2️⃣</div>
                 <h3>Connect</h3>
-                <p>Link Signal, WhatsApp, or Telegram. That's your cockpit.</p>
             </div>
             <div class="primitive-card reveal">
                 <div class="icon">3️⃣</div>
                 <h3>Personalize</h3>
-                <p>Write your SOUL.md, USER.md, and first skills. Teach it how you work.</p>
             </div>
             <div class="primitive-card reveal">
                 <div class="icon">4️⃣</div>
                 <h3>Delegate</h3>
-                <p>Start small: a daily summary, one skill. Then go bigger.</p>
             </div>
         </div>
     </div>
@@ -1395,7 +1624,7 @@ video-production     <span class="arrow">→</span> animations + reels</div>
     <div class="ambient-glow glow-deep"></div>
 
     <div class="slide-content">
-        <p class="subtitle reveal" style="margin-bottom: clamp(0.5rem, 1vh, 0.75rem);">Thank You</p>
+        <p class="subtitle reveal" style="margin-bottom: clamp(0.5rem, 1vh, 0.75rem);">Your move.</p>
         <h1 class="reveal" style="font-size: var(--title-size);">Start<br>delegating.</h1>
         <p class="reveal" style="margin-top: clamp(0.75rem, 1.5vh, 1.25rem); color: var(--text-secondary); max-width: 42ch; margin-left: auto; margin-right: auto; line-height: 1.65;">
             The best PMs don't do more work. They build systems that do the work for them.
@@ -1552,6 +1781,28 @@ video-production     <span class="arrow">→</span> animations + reels</div>
     document.addEventListener('DOMContentLoaded', () => {
         new SlidePresentation();
     });
+
+    /* Skills carousel */
+    const skillsImgs = ['images/slide7-skills.jpg', 'images/slide7-skills2.jpg'];
+    let skillsIdx = 0;
+
+    function skillsNav(dir) {
+        skillsIdx = (skillsIdx + dir + skillsImgs.length) % skillsImgs.length;
+        document.getElementById('skillsImg').src = skillsImgs[skillsIdx];
+        document.getElementById('skillsCounter').textContent = (skillsIdx + 1) + ' / ' + skillsImgs.length;
+    }
+
+    /* Override arrow keys when on the skills slide (index 6) */
+    document.addEventListener('keydown', (e) => {
+        const skillsSlide = document.querySelector('[data-slide="7"]');
+        if (!skillsSlide) return;
+        const rect = skillsSlide.getBoundingClientRect();
+        const onSkillsSlide = rect.top >= -50 && rect.top <= 50;
+        if (onSkillsSlide && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+            e.stopImmediatePropagation();
+            skillsNav(e.key === 'ArrowRight' ? 1 : -1);
+        }
+    }, true);
 </script>
 </body>
 </html>
