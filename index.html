@@ -5,57 +5,107 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>OpenClaw for Product Managers — Maven Workshop</title>
 
-    <!-- Fonts: Archivo Black + Space Grotesk from Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
-        /* ===========================================
-           CSS CUSTOM PROPERTIES — BOLD SIGNAL THEME
-           =========================================== */
+        /* ============================================
+           CSS CUSTOM PROPERTIES
+           ============================================ */
         :root {
-            --bg-primary: #0e0e0e;
-            --bg-gradient: linear-gradient(135deg, #0e0e0e 0%, #1a1a1a 50%, #0e0e0e 100%);
-            --card-bg: #FF5722;
-            --card-bg-alt: #FF7043;
-            --text-primary: #ffffff;
-            --text-secondary: rgba(255,255,255,0.5);
-            --text-on-card: #0e0e0e;
-            --accent: #FF5722;
-            --accent-glow: rgba(255, 87, 34, 0.25);
+  /* === COLORS — PASTEL THEME === */
+  --color-bg:             #ffffff;
+  --color-bg-subtle:      #FFF5F0;
+  --color-bg-gradient:    linear-gradient(135deg, #FFF5F0 0%, #ffffff 50%, #F5F0FF 100%);
+  --color-bg-card:        #ffffff;
+  --color-text-primary:   #111111;
+  --color-text-secondary: rgba(17, 17, 17, 0.52);
+  --color-text-muted:     rgba(17, 17, 17, 0.28);
+  --color-accent:         #FF4D4D;
+  --color-accent-mid:     #FF6B6B;
+  --color-accent-light:   #FFE4E4;
+  --color-accent-glow:    rgba(255, 77, 77, 0.18);
+  --color-on-accent:      #ffffff;
+  --color-border:         rgba(0, 0, 0, 0.08);
+  --color-border-hover:   #FF4D4D;
+  --color-demo:           #7C3AED;
+  --color-demo-glow:      rgba(124, 58, 237, 0.12);
 
-            --font-display: 'Archivo Black', sans-serif;
-            --font-body: 'Space Grotesk', sans-serif;
-            --title-size: clamp(2rem, 6vw, 5rem);
-            --h2-size: clamp(1.5rem, 4vw, 3rem);
-            --h3-size: clamp(1rem, 2.5vw, 1.75rem);
-            --subtitle-size: clamp(0.875rem, 2vw, 1.25rem);
-            --body-size: clamp(0.8rem, 1.4vw, 1.1rem);
-            --small-size: clamp(0.65rem, 1vw, 0.875rem);
-            --slide-padding: clamp(1.5rem, 4vw, 4rem);
-            --content-gap: clamp(1rem, 2vw, 2rem);
-            --element-gap: clamp(0.25rem, 1vw, 1rem);
-            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-            --duration-normal: 0.6s;
-        }
+  /* === TYPOGRAPHY === */
+  --font-display: 'Outfit', sans-serif;
+  --font-body:    'Outfit', sans-serif;
 
-        /* ===========================================
+  --title-size:    clamp(2.5rem, 7vw, 6rem);
+  --h2-size:       clamp(1.75rem, 4.5vw, 3.5rem);
+  --h3-size:       clamp(1rem, 2vw, 1.5rem);
+  --subtitle-size: clamp(0.875rem, 1.5vw, 1.1rem);
+  --body-size:     clamp(0.875rem, 1.4vw, 1.05rem);
+  --small-size:    clamp(0.7rem, 1vw, 0.85rem);
+
+  --tracking-tight: -0.02em;
+  --tracking-wide:   0.08em;
+
+  /* === SPACING === */
+  --slide-padding: clamp(2rem, 5vw, 5rem);
+  --content-gap:   clamp(1rem, 2vw, 2.5rem);
+  --element-gap:   clamp(0.4rem, 0.8vw, 0.75rem);
+
+  /* === RADII === */
+  --radius-sm: clamp(6px,  1vw,   10px);
+  --radius-md: clamp(10px, 1.5vw, 16px);
+  --radius-lg: clamp(16px, 2.5vw, 28px);
+
+  /* === ANIMATION === */
+  --ease-out-expo:   cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-normal: 0.6s;
+  --duration-fast:   0.3s;
+
+  /* === LEGACY ALIASES (keep for existing HTML that uses these) === */
+  --bg-primary:          var(--color-bg);
+  --bg-gradient:         var(--color-bg-gradient);
+  --card-bg:             var(--color-accent);
+  --card-bg-alt:         var(--color-accent-mid);
+  --text-primary:        var(--color-text-primary);
+  --text-secondary:      var(--color-text-secondary);
+  --text-on-card:        var(--color-on-accent);
+  --accent:              var(--color-accent);
+  --accent-glow:         var(--color-accent-glow);
+  --primitive-card-bg:   var(--color-bg-card);
+  --primitive-card-border: var(--color-border);
+  --primitive-card-hover-border: var(--color-border-hover);
+  --primitive-card-hover-bg: rgba(255, 77, 77, 0.04);
+  --primitive-card-shadow: 0 2px 16px rgba(0, 0, 0, 0.07);
+  --section-number-color: var(--color-text-muted);
+  --progress-bar-color:  var(--color-accent);
+  --noise-opacity:       0.01;
+}
+
+        
+
+        
+
+        
+
+        /* ============================================
            RESET & BASE
-           =========================================== */
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+           ============================================ */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
-        /* ===========================================
-           VIEWPORT FITTING: MANDATORY BASE STYLES
-           =========================================== */
-        html, body {
-            height: 100%;
-            overflow-x: hidden;
-        }
+        html, body { height: 100%; overflow-x: hidden; }
         html {
             scroll-snap-type: y mandatory;
-            scroll-behavior: smooth;
+            scroll-behavior: auto;
         }
+        body {
+            font-family: var(--font-body);
+            background: var(--color-bg);
+            color: var(--color-text-primary);
+        }
+
+        /* ============================================
+           SLIDE BASE
+           ============================================ */
         .slide {
             width: 100vw;
             height: 100vh;
@@ -65,7 +115,20 @@
             display: flex;
             flex-direction: column;
             position: relative;
+            background: var(--bg-gradient);
         }
+
+        /* Noise texture overlay */
+        .slide::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+            opacity: var(--noise-opacity, 0.03);
+            pointer-events: none;
+            z-index: 0;
+        }
+
         .slide-content {
             flex: 1;
             display: flex;
@@ -74,219 +137,70 @@
             max-height: 100%;
             overflow: hidden;
             padding: var(--slide-padding);
-        }
-        .card, .container, .content-box {
-            max-width: min(90vw, 1000px);
-            max-height: min(80vh, 700px);
-        }
-        .feature-list, .bullet-list {
-            gap: clamp(0.4rem, 1vh, 1rem);
-        }
-        .feature-list li, .bullet-list li {
-            font-size: var(--body-size);
-            line-height: 1.4;
-        }
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
-            gap: clamp(0.5rem, 1.5vw, 1rem);
-        }
-        img, .image-container {
-            max-width: 100%;
-            max-height: min(50vh, 400px);
-            object-fit: contain;
+            gap: var(--content-gap);
+            z-index: 1;
         }
 
-        @media (max-height: 700px) {
-            :root {
-                --slide-padding: clamp(0.75rem, 3vw, 2rem);
-                --content-gap: clamp(0.4rem, 1.5vw, 1rem);
-                --title-size: clamp(1.25rem, 4.5vw, 2.5rem);
-                --h2-size: clamp(1rem, 3vw, 1.75rem);
-            }
-        }
-        @media (max-height: 600px) {
-            :root {
-                --slide-padding: clamp(0.5rem, 2.5vw, 1.5rem);
-                --content-gap: clamp(0.3rem, 1vw, 0.75rem);
-                --title-size: clamp(1.1rem, 4vw, 2rem);
-                --body-size: clamp(0.7rem, 1.2vw, 0.95rem);
-            }
-            .nav-dots, .keyboard-hint, .decorative { display: none; }
-        }
-        @media (max-height: 500px) {
-            :root {
-                --slide-padding: clamp(0.4rem, 2vw, 1rem);
-                --title-size: clamp(1rem, 3.5vw, 1.5rem);
-                --h2-size: clamp(0.9rem, 2.5vw, 1.25rem);
-                --body-size: clamp(0.65rem, 1vw, 0.85rem);
-            }
-        }
-        @media (max-width: 600px) {
-            :root { --title-size: clamp(1.25rem, 7vw, 2.5rem); }
-            .grid { grid-template-columns: 1fr; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                animation-duration: 0.01ms !important;
-                transition-duration: 0.2s !important;
-            }
-            html { scroll-behavior: auto; }
-        }
-
-        /* ===========================================
-           GLOBAL STYLES — BOLD SIGNAL
-           =========================================== */
-        body {
-            font-family: var(--font-body);
-            background: var(--bg-primary);
-            color: var(--text-primary);
-        }
-
-        .slide {
-            background: var(--bg-gradient);
-        }
-
-        /* ===========================================
-           SECTION NUMBER — top-left large index
-           =========================================== */
-        .section-number {
-            position: absolute;
-            top: clamp(1rem, 3vw, 2.5rem);
-            left: clamp(1.5rem, 4vw, 4rem);
-            font-family: var(--font-display);
-            font-size: clamp(0.75rem, 1.2vw, 1rem);
-            color: var(--text-secondary);
-            letter-spacing: 0.1em;
-            z-index: 2;
-        }
-
-        /* ===========================================
-           NAV BREADCRUMBS — top-right
-           =========================================== */
-        .slide-nav {
-            position: absolute;
-            top: clamp(1rem, 3vw, 2.5rem);
-            right: clamp(1.5rem, 4vw, 4rem);
-            display: flex;
-            gap: clamp(0.3rem, 0.6vw, 0.5rem);
-            z-index: 2;
-        }
-        .slide-nav span {
-            width: clamp(18px, 2.5vw, 30px);
-            height: 3px;
-            background: rgba(255,255,255,0.15);
-            border-radius: 2px;
-            transition: background 0.4s ease;
-        }
-        .slide-nav span.active {
-            background: var(--accent);
-        }
-
-        /* ===========================================
+        /* ============================================
            TYPOGRAPHY
-           =========================================== */
+           ============================================ */
         h1 {
             font-family: var(--font-display);
             font-size: var(--title-size);
+            font-weight: 800;
             line-height: 1.05;
-            text-transform: uppercase;
-            letter-spacing: -0.02em;
+            letter-spacing: var(--tracking-tight);
         }
         h2 {
             font-family: var(--font-display);
             font-size: var(--h2-size);
+            font-weight: 800;
             line-height: 1.1;
-            text-transform: uppercase;
-            letter-spacing: -0.01em;
+            letter-spacing: var(--tracking-tight);
         }
         h3 {
             font-family: var(--font-display);
             font-size: var(--h3-size);
+            font-weight: 700;
             line-height: 1.2;
         }
         p, li {
             font-family: var(--font-body);
             font-size: var(--body-size);
             line-height: 1.6;
-            color: var(--text-secondary);
+            color: var(--color-text-secondary);
         }
         .subtitle {
+            font-family: var(--font-body);
             font-size: var(--subtitle-size);
-            font-weight: 500;
-            color: var(--text-secondary);
-            letter-spacing: 0.05em;
+            font-weight: 600;
+            color: var(--color-accent);
+            letter-spacing: var(--tracking-wide);
             text-transform: uppercase;
         }
 
-        /* ===========================================
-           BOLD SIGNAL CARD — colored focal card
-           =========================================== */
-        .signal-card {
-            background: var(--card-bg);
-            border-radius: clamp(12px, 2vw, 24px);
-            padding: clamp(1.5rem, 3vw, 3rem);
-            color: var(--text-on-card);
-            position: relative;
-            overflow: hidden;
-        }
-        .signal-card h2,
-        .signal-card h3 {
-            color: var(--text-on-card);
-        }
-        .signal-card p,
-        .signal-card li {
-            color: rgba(14,14,14,0.75);
-        }
+        /* ============================================
+           REVEAL ANIMATIONS
+           ============================================ */
+        /* Animations removed — all content immediately visible */
+        .reveal, .reveal-scale { opacity: 1; transform: none; transition: none; }
 
-        /* ===========================================
-           ANIMATIONS — reveal system
-           =========================================== */
-        .reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity var(--duration-normal) var(--ease-out-expo),
-                        transform var(--duration-normal) var(--ease-out-expo);
-        }
-        .slide.visible .reveal {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        .reveal:nth-child(1) { transition-delay: 0.1s; }
-        .reveal:nth-child(2) { transition-delay: 0.2s; }
-        .reveal:nth-child(3) { transition-delay: 0.3s; }
-        .reveal:nth-child(4) { transition-delay: 0.4s; }
-        .reveal:nth-child(5) { transition-delay: 0.5s; }
-        .reveal:nth-child(6) { transition-delay: 0.6s; }
-
-        .reveal-scale {
-            opacity: 0;
-            transform: scale(0.92);
-            transition: opacity 0.7s var(--ease-out-expo),
-                        transform 0.7s var(--ease-out-expo);
-        }
-        .slide.visible .reveal-scale {
-            opacity: 1;
-            transform: scale(1);
-        }
-
-        /* ===========================================
+        /* ============================================
            PROGRESS BAR
-           =========================================== */
+           ============================================ */
         .progress-bar {
             position: fixed;
-            top: 0;
-            left: 0;
+            top: 0; left: 0;
             height: 3px;
-            background: var(--accent);
+            background: var(--color-accent);
             z-index: 9999;
             transition: width 0.3s ease;
             box-shadow: 0 0 10px var(--accent-glow);
         }
 
-        /* ===========================================
+        /* ============================================
            NAV DOTS
-           =========================================== */
+           ============================================ */
         .nav-dots {
             position: fixed;
             right: clamp(0.75rem, 1.5vw, 1.5rem);
@@ -294,218 +208,43 @@
             transform: translateY(-50%);
             display: flex;
             flex-direction: column;
-            gap: clamp(6px, 0.8vh, 10px);
+            gap: clamp(5px, 0.6vh, 8px);
             z-index: 9998;
         }
         .nav-dots .dot {
-            width: 8px;
-            height: 8px;
+            width: 7px;
+            height: 7px;
             border-radius: 50%;
-            background: rgba(255,255,255,0.15);
+            background: var(--text-secondary);
             cursor: pointer;
             transition: all 0.3s ease;
             border: none;
             padding: 0;
         }
         .nav-dots .dot.active {
-            background: var(--accent);
-            box-shadow: 0 0 8px var(--accent-glow);
+            background: var(--color-accent);
+            box-shadow: 0 0 8px var(--color-accent-glow);
             transform: scale(1.3);
         }
 
-        /* ===========================================
-           SLIDE-SPECIFIC LAYOUTS
-           =========================================== */
-
-        /* --- Title Slide --- */
-        .title-slide .slide-content {
-            justify-content: flex-end;
-            padding-bottom: clamp(3rem, 8vh, 6rem);
-        }
-        .title-slide .presenters {
-            font-size: var(--small-size);
-            color: var(--text-secondary);
-            margin-top: clamp(0.5rem, 1.5vh, 1.5rem);
-            font-weight: 500;
-            letter-spacing: 0.03em;
-        }
-        .title-slide .meta {
-            font-size: var(--small-size);
-            color: rgba(255,255,255,0.3);
-            margin-top: clamp(0.3rem, 0.5vh, 0.5rem);
-        }
-        .title-card-accent {
+        /* ============================================
+           SECTION NUMBER
+           ============================================ */
+        .section-number {
             position: absolute;
-            top: clamp(2rem, 5vh, 4rem);
-            right: clamp(2rem, 5vw, 6rem);
-            width: clamp(120px, 25vw, 320px);
-            height: clamp(120px, 25vw, 320px);
-            background: var(--card-bg);
-            border-radius: clamp(12px, 2vw, 24px);
-            opacity: 0.9;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .title-card-accent .stars {
-            font-family: var(--font-display);
-            font-size: clamp(1.5rem, 4vw, 3.5rem);
-            color: var(--text-on-card);
-            text-align: center;
-            line-height: 1.2;
-        }
-        .title-card-accent .stars span {
-            display: block;
+            top: clamp(1rem, 3vw, 2.5rem);
+            left: clamp(1.5rem, 4vw, 4rem);
             font-family: var(--font-body);
-            font-size: clamp(0.6rem, 1vw, 0.85rem);
-            font-weight: 500;
-            margin-top: 0.3em;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-        }
-
-        /* --- Content slide with card --- */
-        .card-layout {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: clamp(1.5rem, 3vw, 3rem);
-            align-items: center;
-            height: 100%;
-        }
-        @media (max-width: 768px) {
-            .card-layout { grid-template-columns: 1fr; }
-        }
-
-        /* --- Quote block --- */
-        .quote-block {
-            border-left: 3px solid var(--accent);
-            padding-left: clamp(1rem, 2vw, 2rem);
-            margin: clamp(1rem, 2vh, 2rem) 0;
-        }
-        .quote-block p {
-            font-size: clamp(1rem, 2vw, 1.5rem);
-            font-style: italic;
-            color: rgba(255,255,255,0.8);
-            line-height: 1.5;
-        }
-
-        /* --- Primitive cards grid --- */
-        .primitives-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: clamp(0.75rem, 1.5vw, 1.25rem);
-            margin-top: clamp(1rem, 2vh, 2rem);
-        }
-        @media (max-width: 600px) {
-            .primitives-grid { grid-template-columns: 1fr; }
-        }
-        .primitive-card {
-            background: rgba(255,255,255,0.04);
-            border: 1px solid rgba(255,255,255,0.08);
-            border-radius: clamp(8px, 1.2vw, 16px);
-            padding: clamp(1rem, 2vw, 1.75rem);
-            transition: border-color 0.3s ease, background 0.3s ease;
-        }
-        .primitive-card:hover {
-            border-color: var(--accent);
-            background: rgba(255, 87, 34, 0.05);
-        }
-        .primitive-card .icon {
-            font-size: clamp(1.25rem, 2.5vw, 2rem);
-            margin-bottom: clamp(0.3rem, 0.8vh, 0.75rem);
-        }
-        .primitive-card h3 {
-            font-size: clamp(0.85rem, 1.5vw, 1.15rem);
-            margin-bottom: clamp(0.2rem, 0.5vh, 0.5rem);
-            text-transform: uppercase;
-        }
-        .primitive-card p {
-            font-size: var(--small-size);
-            line-height: 1.5;
-        }
-
-        /* --- Demo slide --- */
-        .demo-slide {
-            background: var(--bg-primary);
-        }
-        .demo-slide .slide-content {
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-        }
-        .demo-badge {
-            display: inline-block;
-            background: var(--card-bg);
-            color: var(--text-on-card);
-            font-family: var(--font-body);
-            font-weight: 700;
-            font-size: var(--small-size);
-            padding: clamp(0.3rem, 0.6vw, 0.5rem) clamp(0.8rem, 1.5vw, 1.25rem);
-            border-radius: 100px;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            margin-bottom: clamp(1rem, 2vh, 2rem);
-        }
-        .demo-slide h2 {
-            max-width: 14ch;
-            margin: 0 auto;
-        }
-        .demo-subtitle {
-            margin-top: clamp(0.5rem, 1vh, 1rem);
-            font-size: var(--subtitle-size);
-            color: var(--text-secondary);
-        }
-
-        /* --- Bullet list styled --- */
-        .content-list {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: clamp(0.6rem, 1.2vh, 1rem);
-            margin-top: clamp(1rem, 2vh, 1.5rem);
-        }
-        .content-list li {
-            display: flex;
-            align-items: flex-start;
-            gap: clamp(0.5rem, 1vw, 1rem);
-            color: rgba(255,255,255,0.7);
-        }
-        .content-list li::before {
-            content: '';
-            flex-shrink: 0;
-            width: clamp(6px, 0.8vw, 8px);
-            height: clamp(6px, 0.8vw, 8px);
-            background: var(--accent);
-            border-radius: 50%;
-            margin-top: 0.55em;
-        }
-
-        /* --- Closing slide --- */
-        .closing-slide .slide-content {
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-        }
-        .closing-links {
-            margin-top: clamp(1rem, 2vh, 2rem);
-            display: flex;
-            gap: clamp(1rem, 2vw, 2rem);
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-        .closing-links a {
-            color: var(--accent);
-            text-decoration: none;
-            font-size: var(--body-size);
+            font-size: clamp(0.75rem, 1.2vw, 1rem);
             font-weight: 600;
-            border-bottom: 2px solid transparent;
-            transition: border-color 0.3s ease;
-        }
-        .closing-links a:hover {
-            border-color: var(--accent);
+            color: var(--color-text-muted);
+            letter-spacing: 0.1em;
+            z-index: 2;
         }
 
-        /* --- Ambient glow effect --- */
+        /* ============================================
+           AMBIENT GLOW
+           ============================================ */
         .ambient-glow {
             position: absolute;
             width: clamp(200px, 40vw, 500px);
@@ -516,29 +255,612 @@
             pointer-events: none;
             z-index: 0;
         }
-        .glow-orange {
-            background: #FF5722;
-            top: -10%;
-            right: -10%;
-        }
-        .glow-deep {
-            background: #FF7043;
-            bottom: -15%;
-            left: -10%;
+        .glow-orange { background: #FF6B6B; opacity: 0.18; top: -10%; right: -10%; }
+        .glow-deep   { background: #C084FC; opacity: 0.14; bottom: -15%; left: -10%; }
+        .glow-center {
+            background: #FF6B6B;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
         }
 
-        /* Ensure content above glow */
-        .slide-content { z-index: 1; }
-        .section-number { z-index: 2; }
+        /* ============================================
+           CARD LAYOUTS
+           ============================================ */
+        .card-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: clamp(1.5rem, 3vw, 3rem);
+            align-items: center;
+            height: 100%;
+        }
+        @media (max-width: 768px) { .card-layout { grid-template-columns: 1fr; } }
 
-        /* --- Grid noise texture overlay --- */
-        .slide::after {
+        /* ============================================
+           SIGNAL CARD (orange)
+           ============================================ */
+        .signal-card {
+            background: var(--color-accent);
+            border-radius: var(--radius-lg);
+            padding: clamp(1.25rem, 2.5vw, 2.5rem);
+            color: var(--color-on-accent);
+            position: relative;
+            overflow: hidden;
+        }
+        .signal-card h2, .signal-card h3 { color: var(--text-on-card); }
+        .signal-card p, .signal-card li { color: rgba(255,255,255,0.8); }
+
+        /* ============================================
+           PRIMITIVES GRID
+           ============================================ */
+        .primitives-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: clamp(0.6rem, 1.2vw, 1.1rem);
+            margin-top: clamp(0.75rem, 1.5vh, 1.5rem);
+        }
+        @media (max-width: 600px) { .primitives-grid { grid-template-columns: 1fr; } }
+
+        .primitive-card {
+            border-radius: var(--radius-md);
+            background: var(--color-bg-card);
+            border: 1.5px solid var(--color-border);
+            padding: clamp(0.9rem, 1.8vw, 1.5rem);
+            box-shadow: var(--primitive-card-shadow);
+            transition: border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+        }
+        .primitive-card:hover {
+            border-color: var(--color-border-hover);
+            background: var(--primitive-card-hover-bg);
+            box-shadow: 0 4px 24px rgba(255, 77, 77, 0.1);
+        }
+        .primitive-card .icon {
+            font-size: clamp(1.2rem, 2.2vw, 1.75rem);
+            margin-bottom: clamp(0.25rem, 0.6vh, 0.6rem);
+        }
+        .primitive-card h3 {
+            font-size: clamp(0.8rem, 1.4vw, 1.05rem);
+            font-weight: 700;
+            margin-bottom: clamp(0.15rem, 0.4vh, 0.4rem);
+            text-transform: none;
+            color: var(--color-text-primary);
+        }
+        .primitive-card p { font-size: var(--small-size); line-height: 1.5; color: var(--text-secondary); }
+
+        /* ============================================
+           CONTENT LIST (bullets)
+           ============================================ */
+        .content-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: clamp(0.5rem, 1vh, 0.9rem);
+            margin-top: clamp(0.75rem, 1.5vh, 1.25rem);
+        }
+        .content-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: clamp(0.5rem, 1vw, 0.9rem);
+            color: var(--text-secondary);
+        }
+        .content-list li::before {
             content: '';
+            flex-shrink: 0;
+            width: clamp(6px, 0.8vw, 8px);
+            height: clamp(6px, 0.8vw, 8px);
+            background: var(--color-accent-mid);
+            border-radius: 50%;
+            margin-top: 0.55em;
+        }
+
+        /* ============================================
+           DEMO SLIDE
+           ============================================ */
+        .demo-slide { background: linear-gradient(135deg, #FFF5F0 0%, #ffffff 50%, #F5F0FF 100%); }
+        .demo-slide .slide-content {
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        .demo-badge {
+            display: inline-block;
+            background: var(--color-demo);
+            color: white;
+            font-family: var(--font-body);
+            font-weight: 700;
+            font-size: var(--small-size);
+            padding: clamp(0.3rem, 0.6vw, 0.5rem) clamp(0.8rem, 1.5vw, 1.25rem);
+            border-radius: 100px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: clamp(0.75rem, 1.5vh, 1.5rem);
+        }
+        .demo-slide h2 { max-width: 14ch; margin: 0 auto; }
+        .demo-subtitle {
+            margin-top: clamp(0.5rem, 1vh, 1rem);
+            font-size: var(--subtitle-size);
+            color: var(--text-secondary);
+        }
+
+        /* ============================================
+           CLOSING SLIDE
+           ============================================ */
+        .closing-slide .slide-content {
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        .closing-links {
+            margin-top: clamp(1rem, 2vh, 1.75rem);
+            display: flex;
+            gap: clamp(1rem, 2vw, 2rem);
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .closing-links a {
+            color: var(--color-accent);
+            text-decoration: none;
+            font-size: var(--body-size);
+            font-weight: 600;
+            border-bottom: 2px solid transparent;
+            transition: border-color 0.3s ease;
+        }
+        .closing-links a:hover { border-color: var(--color-accent); }
+
+        /* ============================================
+           TITLE SLIDE
+           ============================================ */
+        .title-slide .slide-content {
+            justify-content: flex-end;
+            padding-bottom: clamp(3rem, 8vh, 6rem);
+        }
+        .title-slide .presenters {
+            font-size: var(--small-size);
+            color: var(--text-secondary);
+            margin-top: clamp(0.5rem, 1.5vh, 1.25rem);
+            font-weight: 500;
+            letter-spacing: 0.03em;
+        }
+        .title-slide .meta {
+            font-size: var(--small-size);
+            color: var(--section-number-color);
+            margin-top: clamp(0.25rem, 0.4vh, 0.4rem);
+        }
+        .title-card-accent {
             position: absolute;
-            inset: 0;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
-            pointer-events: none;
-            z-index: 0;
+            top: clamp(2rem, 5vh, 4rem);
+            right: clamp(2rem, 5vw, 6rem);
+            width: clamp(120px, 22vw, 280px);
+            height: clamp(120px, 22vw, 280px);
+            background: var(--card-bg);
+            border-radius: clamp(12px, 2vw, 22px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+        }
+        .title-card-accent .stars {
+            font-family: var(--font-display);
+            font-size: clamp(1.5rem, 4vw, 3.25rem);
+            color: var(--text-on-card);
+            text-align: center;
+            line-height: 1.2;
+        }
+        .title-card-accent .stars span {
+            display: block;
+            font-family: var(--font-body);
+            font-size: clamp(0.55rem, 0.9vw, 0.8rem);
+            font-weight: 600;
+            margin-top: 0.3em;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: rgba(255,255,255,0.75);
+        }
+
+        /* ============================================
+           CHAT MOCKUP (Slide 3)
+           ============================================ */
+        .chat-mockup {
+            background: var(--color-bg-card);
+            border-radius: clamp(12px, 2vw, 18px);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: clamp(280px, 55vh, 440px);
+            border: 1px solid var(--color-border);
+        }
+        .chat-header {
+            background: var(--color-accent);
+            color: white;
+            padding: clamp(0.6rem, 1vw, 0.9rem) clamp(0.9rem, 1.5vw, 1.25rem);
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            border-bottom: 1px solid var(--color-border);
+            flex-shrink: 0;
+        }
+        .chat-header-avatar {
+            width: 30px; height: 30px;
+            border-radius: 50%;
+            background: var(--card-bg);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+        .chat-header-info { flex: 1; }
+        .chat-header-name {
+            font-family: var(--font-body);
+            font-weight: 600;
+            font-size: clamp(0.7rem, 1vw, 0.875rem);
+            color: white;
+            line-height: 1;
+        }
+        .chat-header-status {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: 2px;
+        }
+        .status-dot {
+            width: 7px; height: 7px;
+            border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 5px rgba(34,197,94,0.6);
+        }
+        .status-text {
+            font-size: 0.65rem;
+            color: rgba(255,255,255,0.4);
+        }
+        .chat-body {
+            flex: 1;
+            overflow: hidden;
+            padding: clamp(0.6rem, 1vw, 0.9rem);
+            display: flex;
+            flex-direction: column;
+            gap: clamp(0.5rem, 0.8vh, 0.75rem);
+        }
+        .chat-bubble {
+            max-width: 80%;
+            padding: clamp(0.4rem, 0.7vw, 0.6rem) clamp(0.6rem, 1vw, 0.9rem);
+            border-radius: 14px;
+            font-size: clamp(0.65rem, 0.95vw, 0.8rem);
+            line-height: 1.45;
+            font-family: var(--font-body);
+        }
+        .chat-bubble.user {
+            background: var(--color-accent);
+            color: white;
+            font-weight: 600;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+        .chat-bubble.ai {
+            background: white;
+            color: var(--color-text-primary);
+            border: 1px solid var(--color-border);
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+
+        /* ============================================
+           INSIGHT DIAGRAM (Slide 4)
+           ============================================ */
+        .insight-diagram {
+            display: flex;
+            align-items: center;
+            gap: clamp(0.5rem, 1.5vw, 1.5rem);
+            margin-top: clamp(0.75rem, 1.5vh, 1.5rem);
+            overflow: hidden;
+        }
+        .insight-box {
+            flex: 1;
+            background: var(--color-bg-card);
+            border: 1px solid var(--color-border);
+            border-radius: clamp(10px, 1.5vw, 16px);
+            padding: clamp(0.75rem, 1.5vw, 1.5rem);
+            min-width: 0;
+        }
+        .insight-box-title {
+            font-family: var(--font-display);
+            font-size: clamp(0.8rem, 1.3vw, 1.1rem);
+            color: var(--text-primary);
+            text-transform: uppercase;
+            margin-bottom: clamp(0.4rem, 0.8vh, 0.75rem);
+        }
+        .insight-box-item {
+            font-size: clamp(0.6rem, 0.9vw, 0.78rem);
+            color: var(--text-secondary);
+            line-height: 1.4;
+            margin-bottom: 0.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .insight-operator {
+            font-family: var(--font-display);
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            color: var(--color-accent);
+            flex-shrink: 0;
+            line-height: 1;
+        }
+        .insight-result {
+            flex: 1.1;
+            background: var(--color-accent);
+            color: var(--color-on-accent);
+            border-radius: clamp(10px, 1.5vw, 16px);
+            padding: clamp(0.75rem, 1.5vw, 1.5rem);
+            min-width: 0;
+        }
+        .insight-result-title {
+            font-family: var(--font-display);
+            font-size: clamp(0.9rem, 1.5vw, 1.25rem);
+            color: var(--text-on-card);
+            text-transform: uppercase;
+            margin-bottom: clamp(0.3rem, 0.5vh, 0.5rem);
+        }
+        .insight-result-sub {
+            font-size: clamp(0.6rem, 0.9vw, 0.78rem);
+            color: rgba(255,255,255,0.75);
+            line-height: 1.45;
+        }
+        /* For warm editorial theme, insight-result text on orange card */
+        
+        .insight-caption {
+            margin-top: clamp(0.6rem, 1.2vh, 1rem);
+            font-size: clamp(0.6rem, 0.85vw, 0.75rem);
+            color: var(--text-secondary);
+            text-align: center;
+            font-style: italic;
+        }
+
+        /* ============================================
+           FILE TREE (Slide 7)
+           ============================================ */
+        .file-tree {
+            font-family: 'Outfit', monospace;
+            font-size: clamp(0.6rem, 0.9vw, 0.78rem);
+            line-height: 1.7;
+            color: rgba(255,255,255,0.75);
+        }
+        .file-tree-title {
+            font-family: var(--font-display);
+            font-size: clamp(0.75rem, 1.1vw, 0.95rem);
+            color: var(--text-on-card);
+            margin-bottom: clamp(0.5rem, 0.9vh, 0.75rem);
+            text-transform: uppercase;
+        }
+        .file-tree-row { display: flex; gap: 0.5em; align-items: baseline; }
+        .file-tree-row.indent { padding-left: 1.2em; }
+        .file-tree-name { color: rgba(255,255,255,0.9); font-weight: 600; min-width: 8em; }
+        .file-tree-desc { color: rgba(255,255,255,0.55); }
+        .file-tree-footer {
+            margin-top: clamp(0.5rem, 0.8vh, 0.75rem);
+            font-size: clamp(0.6rem, 0.85vw, 0.75rem);
+            font-weight: 600;
+            color: rgba(255,255,255,0.75);
+            border-top: 1px solid rgba(255,255,255,0.2);
+            padding-top: clamp(0.35rem, 0.6vh, 0.5rem);
+        }
+
+        /* ============================================
+           CODE / SKILL CARDS (Slides 8, 9)
+           ============================================ */
+        .skill-cards-stack {
+            display: flex;
+            flex-direction: column;
+            gap: clamp(0.6rem, 1.2vh, 1rem);
+            align-self: center;
+            height: 100%;
+            justify-content: center;
+        }
+        .skill-card {
+            background: var(--primitive-card-bg);
+            border: 1px solid var(--primitive-card-border);
+            border-radius: clamp(8px, 1.2vw, 12px);
+            padding: clamp(0.7rem, 1.2vw, 1.1rem);
+        }
+        .skill-card-title {
+            font-family: var(--font-display);
+            font-size: clamp(0.65rem, 1vw, 0.85rem);
+            color: var(--color-accent-mid);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: clamp(0.35rem, 0.6vh, 0.5rem);
+        }
+        .skill-card-code {
+            font-family: 'Outfit', monospace;
+            font-size: clamp(0.58rem, 0.85vw, 0.75rem);
+            line-height: 1.65;
+            color: var(--text-secondary);
+            white-space: pre;
+        }
+        .skill-card-code .arrow { color: var(--color-accent-mid); }
+
+        /* ============================================
+           CRON SCHEDULE (Slide 10)
+           ============================================ */
+        .cron-card {
+            background: var(--primitive-card-bg);
+            border: 1px solid var(--primitive-card-border);
+            border-radius: clamp(10px, 1.5vw, 16px);
+            padding: clamp(0.75rem, 1.5vw, 1.5rem);
+            align-self: center;
+            width: 100%;
+        }
+        .cron-schedule {
+            display: flex;
+            flex-direction: column;
+            gap: clamp(0.3rem, 0.6vh, 0.5rem);
+        }
+        .cron-row {
+            display: grid;
+            grid-template-columns: clamp(3.5rem, 5vw, 5rem) clamp(4.5rem, 7vw, 7rem) 1fr;
+            gap: clamp(0.5rem, 1vw, 1rem);
+            align-items: center;
+            padding: clamp(0.3rem, 0.5vh, 0.45rem) 0;
+            border-left: 2px solid var(--color-border);
+            padding-left: clamp(0.5rem, 0.8vw, 0.75rem);
+            transition: border-color 0.2s;
+        }
+        .cron-row:hover { border-color: var(--accent); }
+        .cron-time {
+            font-family: var(--font-body);
+            font-size: clamp(0.6rem, 0.85vw, 0.75rem);
+            font-weight: 700;
+            color: var(--color-accent-mid);
+            white-space: nowrap;
+        }
+        .cron-days {
+            font-family: var(--font-body);
+            font-size: clamp(0.55rem, 0.78vw, 0.68rem);
+            color: var(--text-secondary);
+            white-space: nowrap;
+        }
+        .cron-task {
+            font-family: var(--font-body);
+            font-size: clamp(0.58rem, 0.82vw, 0.72rem);
+            color: var(--text-primary);
+            line-height: 1.35;
+        }
+        .cron-caption {
+            margin-top: clamp(0.5rem, 0.8vh, 0.75rem);
+            font-size: clamp(0.58rem, 0.8vw, 0.7rem);
+            color: var(--text-secondary);
+            font-style: italic;
+            text-align: right;
+        }
+
+        /* ============================================
+           SLIDE 10 LAYOUT (narrower left)
+           ============================================ */
+        .cron-layout {
+            display: grid;
+            grid-template-columns: 40% 60%;
+            gap: clamp(1.5rem, 3vw, 3rem);
+            align-items: center;
+            height: 100%;
+        }
+        @media (max-width: 768px) { .cron-layout { grid-template-columns: 1fr; } }
+
+        /* ============================================
+           LIGHT THEME — GENERAL TEXT OVERRIDES
+           ============================================ */
+        
+        /* Headings inside colored cards keep their on-card color */
+        
+        /* Strong text in light themes */
+        
+        /* Closing slide footer dim text */
+        
+        /* Code elements in light themes */
+        
+
+        /* ============================================
+           THEME B — PRIMITIVE CARD BOX SHADOW
+           ============================================ */
+        
+
+        /* ============================================
+           LIGHT THEME — AMBIENT GLOW COLORS
+           ============================================ */
+        
+        
+
+        
+        
+
+        
+        
+
+        /* Reduce glow opacity on light themes for subtlety */
+        
+
+        /* ============================================
+           LIGHT THEME — CHAT MOCKUP OVERRIDES
+           ============================================ */
+        
+        
+        
+        
+
+        /* ============================================
+           LIGHT THEME — CRON ROW HOVER
+           ============================================ */
+        
+        
+
+        /* ============================================
+           HERO IMAGE (Slide 1)
+           ============================================ */
+        .title-hero-img {
+            position: absolute;
+            top: clamp(1.5rem, 4vh, 3rem);
+            right: clamp(1.5rem, 4vw, 4rem);
+            width: clamp(180px, 30vw, 420px);
+            height: auto;
+            object-fit: contain;
+            z-index: 1;
+            border-radius: clamp(8px, 1.5vw, 16px);
+        }
+
+        .title-hero-img {
+            box-shadow: 0 8px 40px rgba(255, 77, 77, 0.08);
+        }
+
+        /* ============================================
+           SLIDE IMAGE (Slides 2, 3)
+           ============================================ */
+        .slide-img {
+            max-width: 100%;
+            max-height: min(55vh, 420px);
+            object-fit: contain;
+            border-radius: clamp(8px, 1.5vw, 16px);
+        }
+
+        
+        
+
+        /* ============================================
+           RESPONSIVE BREAKPOINTS
+           ============================================ */
+        @media (max-height: 700px) {
+            :root {
+                --slide-padding: clamp(1rem, 3vw, 2.5rem);
+                --content-gap: clamp(0.5rem, 1.5vw, 1.25rem);
+                --title-size: clamp(1.5rem, 5vw, 3rem);
+                --h2-size: clamp(1.25rem, 3.5vw, 2.25rem);
+            }
+        }
+        @media (max-height: 600px) {
+            :root {
+                --slide-padding: clamp(0.75rem, 2.5vw, 1.5rem);
+                --content-gap: clamp(0.4rem, 1vw, 0.75rem);
+                --title-size: clamp(1.25rem, 4vw, 2rem);
+                --body-size: clamp(0.75rem, 1.2vw, 0.95rem);
+            }
+            .nav-dots, .keyboard-hint, .decorative { display: none; }
+        }
+        @media (max-height: 500px) {
+            :root {
+                --slide-padding: clamp(0.5rem, 2vw, 1rem);
+                --title-size: clamp(1rem, 3.5vw, 1.5rem);
+                --h2-size: clamp(0.9rem, 2.5vw, 1.25rem);
+                --body-size: clamp(0.65rem, 1vw, 0.85rem);
+            }
+        }
+        @media (max-width: 600px) {
+            :root { --title-size: clamp(1.75rem, 8vw, 3rem); }
+            .grid { grid-template-columns: 1fr; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.2s !important;
+            }
+            html { scroll-behavior: auto; }
+        }
+
+        strong {
+            color: var(--color-text-primary);
         }
     </style>
 </head>
@@ -548,313 +870,507 @@
 <div class="progress-bar" id="progressBar"></div>
 
 <!-- Nav dots -->
-<nav class="nav-dots" id="navDots"></nav>
+<nav class="nav-dots" id="navDots" aria-label="Slide navigation"></nav>
 
-<!-- ===========================================
-     SLIDE 1: TITLE
-     =========================================== -->
+
+<!-- ================================================
+     SLIDE 1 — TITLE
+     ================================================ -->
 <section class="slide title-slide" data-slide="0">
     <div class="ambient-glow glow-orange"></div>
-    <div class="title-card-accent reveal-scale">
-        <div class="stars">200K+ <span>GitHub Stars</span></div>
-    </div>
+
+    <img src="images/slide1-final.jpg" class="title-hero-img reveal-scale" alt="OpenClaw AI assistant illustration">
+
     <div class="slide-content">
         <p class="subtitle reveal" style="margin-bottom: clamp(0.5rem, 1vh, 1rem);">Maven Workshop</p>
         <h1 class="reveal">OpenClaw<br>for Product<br>Managers</h1>
         <p class="presenters reveal">Aman Khan &nbsp;·&nbsp; Eric Xiao</p>
-        <p class="meta reveal">Eric Xiao — Founder @ Bloom · prev AI PM at Meta, Arize</p>
     </div>
 </section>
 
-<!-- ===========================================
-     SLIDE 2: THE PROBLEM
-     =========================================== -->
+
+<!-- ================================================
+     SLIDE 2 — THE PROBLEM (01)
+     ================================================ -->
 <section class="slide" data-slide="1">
     <div class="ambient-glow glow-deep"></div>
     <span class="section-number">01</span>
+
     <div class="slide-content">
-        <h2 class="reveal">Your AI<br>assistant<br>is broken</h2>
-        <ul class="content-list" style="margin-top: clamp(1.5rem, 3vh, 2.5rem); max-width: 600px;">
-            <li class="reveal">You open a tab, type a prompt, wait, copy-paste the output</li>
-            <li class="reveal">Every session starts from zero — no memory, no context</li>
-            <li class="reveal">It can't actually <em>do</em> anything on your behalf</li>
-            <li class="reveal">You're the middleware between AI and your work</li>
-        </ul>
+        <div class="card-layout">
+
+            <!-- LEFT -->
+            <div>
+                <h2 class="reveal">Your AI<br>assistant<br>is broken</h2>
+                <ul class="content-list" style="margin-top: clamp(1.25rem, 2.5vh, 2rem);">
+                    <li class="reveal">You open a tab, type a prompt, wait, copy-paste the output</li>
+                    <li class="reveal">Every session starts from zero — no memory, no context</li>
+                    <li class="reveal">It can't actually <em>do</em> anything on your behalf</li>
+                    <li class="reveal">You're the middleware between AI and your work</li>
+                </ul>
+            </div>
+
+            <!-- RIGHT -->
+            <div style="display:flex; align-items:center; justify-content:center;">
+                <img src="images/slide2-final.jpg" class="slide-img reveal-scale" alt="Overwhelmed by AI tabs illustration" style="max-width:100%; max-height: min(55vh, 420px); object-fit:contain; border-radius: clamp(8px,1.5vw,16px);">
+            </div>
+
+        </div>
     </div>
 </section>
 
-<!-- ===========================================
-     SLIDE 3: THE VISION — WHAT IF
-     =========================================== -->
+
+<!-- ================================================
+     SLIDE 3 — THE WOW MOMENT (02)  ⭐ NEW
+     ================================================ -->
 <section class="slide" data-slide="2">
     <span class="section-number">02</span>
-    <div class="slide-content" style="padding-right: clamp(2rem, 10vw, 12rem);">
-        <h2 class="reveal" style="margin-bottom: clamp(1rem, 2vh, 2rem);">What if AI worked like a senior employee?</h2>
-        <div class="quote-block reveal">
-            <p>Send a voice note in your car, a screenshot at midnight, or type a half-formed idea while walking — and it starts doing work on your behalf.</p>
+
+    <div class="slide-content">
+        <div class="card-layout">
+
+            <!-- LEFT -->
+            <div>
+                <h2 class="reveal" style="margin-bottom: clamp(0.75rem, 1.5vh, 1.25rem);">What it looks<br>like in practice</h2>
+                <p class="reveal" style="max-width: 34ch; line-height: 1.65;">
+                    Eric runs his entire company through chat messages. Deploys, code reviews, content pipelines — all from Signal.
+                </p>
+            </div>
+
+            <!-- RIGHT: Phone image -->
+            <div style="display:flex; align-items:center; justify-content:center;">
+                <img src="images/slide3-final.jpg" class="slide-img reveal-scale" alt="OpenClaw chat on phone" style="max-height: min(65vh, 480px); width:auto; object-fit:contain;">
+            </div>
+
         </div>
-        <p class="reveal" style="margin-top: clamp(0.75rem, 1.5vh, 1.5rem); color: rgba(255,255,255,0.5); font-size: var(--small-size);">
-            That's OpenClaw. An AI that behaves like a chief of staff.
-        </p>
     </div>
 </section>
 
-<!-- ===========================================
-     SLIDE: UNDER THE HOOD — WHAT IS OPENCLAW?
-     =========================================== -->
+
+<!-- ================================================
+     SLIDE 4 — THE INSIGHT DIAGRAM (03)  ⭐ NEW
+     ================================================ -->
 <section class="slide" data-slide="3">
-    <div class="ambient-glow glow-deep"></div>
     <span class="section-number">03</span>
+
     <div class="slide-content">
-        <h2 class="reveal" style="margin-bottom: clamp(1rem, 2vh, 2rem);">Under the hood</h2>
+        <h2 class="reveal">Two old things.<br>One new<br>combination.</h2>
+
+        <div class="insight-diagram reveal-scale">
+
+            <!-- Box 1: Coding Agent -->
+            <div class="insight-box">
+                <div class="insight-box-title">Coding Agent</div>
+                <div class="insight-box-item">⚡ Terminal access</div>
+                <div class="insight-box-item">📁 File system</div>
+                <div class="insight-box-item">🌐 Browser control</div>
+                <div class="insight-box-item">🔧 Run scripts</div>
+                <div class="insight-box-item">📦 Install packages</div>
+            </div>
+
+            <div class="insight-operator">+</div>
+
+            <!-- Box 2: Messaging UX -->
+            <div class="insight-box">
+                <div class="insight-box-title">Messaging UX</div>
+                <div class="insight-box-item">💬 Voice notes</div>
+                <div class="insight-box-item">📸 Photo sharing</div>
+                <div class="insight-box-item">🔁 Reply threads</div>
+                <div class="insight-box-item">👥 Group chats</div>
+                <div class="insight-box-item">📱 Any device</div>
+            </div>
+
+            <div class="insight-operator">=</div>
+
+            <!-- Box 3: OpenClaw (orange) -->
+            <div class="insight-result">
+                <div class="insight-result-title">OpenClaw</div>
+                <div class="insight-result-sub">An AI that lives in your chat and does real work on your machine</div>
+            </div>
+
+        </div>
+
+        <p class="insight-caption reveal">5 billion people already know how to use a messaging app. The interface was already solved.</p>
+    </div>
+</section>
+
+
+<!-- ================================================
+     SLIDE 5 — UNDER THE HOOD (04)
+     ================================================ -->
+<section class="slide" data-slide="4">
+    <div class="ambient-glow glow-deep"></div>
+    <span class="section-number">04</span>
+
+    <div class="slide-content">
+        <h2 class="reveal" style="margin-bottom: clamp(0.5rem, 1vh, 0.75rem);">Under the hood</h2>
         <div class="primitives-grid">
             <div class="primitive-card reveal">
                 <div class="icon">🖥️</div>
                 <h3>It's a server on your machine</h3>
-                <p>OpenClaw runs as a persistent process on your computer. It has access to your files, terminal, and local tools, just like you do sitting at your desk.</p>
+                <p>Persistent process with access to your files, terminal, and local tools. Just like you sitting at your desk.</p>
             </div>
             <div class="primitive-card reveal">
                 <div class="icon">⚡</div>
-                <h3>Always-on Claude Code</h3>
-                <p>Think of it like running Claude Code in "dangerously skip permissions" mode, 24/7. It can execute code, install packages, run scripts, no confirmation dialogs.</p>
+                <h3>Always-on agent</h3>
+                <p>Claude Code running 24/7. Executes code, installs packages, runs scripts. No confirmation dialogs.</p>
             </div>
             <div class="primitive-card reveal">
                 <div class="icon">🌐</div>
                 <h3>Full browser access</h3>
-                <p>It controls a real browser. It can surf the web, scrape information, fill out forms, take screenshots, log into sites, and interact with any web app.</p>
+                <p>Real Chromium instance. Navigate, click, screenshot, fill forms, log into sites, scrape anything.</p>
             </div>
             <div class="primitive-card reveal">
                 <div class="icon">💬</div>
                 <h3>Chat is the interface</h3>
-                <p>You message it on WhatsApp, Discord, or Telegram. Behind the scenes, it has the full power of your machine. The chat is just the remote control.</p>
+                <p>WhatsApp, Signal, Telegram, Discord. Chat is just the remote control. The machine does the work.</p>
             </div>
         </div>
     </div>
 </section>
 
-<!-- ===========================================
-     SLIDE 4: THE WOW MOMENT — UX
-     =========================================== -->
-<section class="slide" data-slide="4">
-    <span class="section-number">04</span>
-    <div class="slide-content">
-        <div class="card-layout">
-            <div>
-                <p class="subtitle reveal" style="margin-bottom: clamp(0.5rem, 1vh, 1rem);">The Interface</p>
-                <h2 class="reveal">WhatsApp in.<br>Terminal out.</h2>
-                <p class="reveal" style="margin-top: clamp(0.75rem, 1.5vh, 1.5rem);">
-                    Message OpenClaw through WhatsApp, Discord, Telegram, or SMS. Behind the scenes, it spins up terminals, browsers, code editors — real compute — and reports back in chat.
-                </p>
-                <p class="reveal" style="margin-top: clamp(0.5rem, 1vh, 0.75rem);">
-                    Eric runs his entire company at Bloom through OpenClaw chat messages.
-                </p>
-            </div>
-            <div class="signal-card reveal-scale" style="align-self: center;">
-                <h3 style="margin-bottom: clamp(0.5rem, 1vh, 0.75rem); font-size: clamp(0.85rem, 1.3vw, 1.1rem);">How it feels</h3>
-                <p style="font-size: var(--small-size);">💬 &nbsp;"Summarize my inbox and draft replies to anything urgent"</p>
-                <p style="font-size: var(--small-size); margin-top: 0.5em;">📎 &nbsp;[screenshot] "Build this"</p>
-                <p style="font-size: var(--small-size); margin-top: 0.5em;">🎙️ &nbsp;"Check if our deploy went through"</p>
-                <p style="font-size: var(--small-size); margin-top: 1em; font-weight: 600; color: var(--text-on-card);">→ It just does it.</p>
-            </div>
-        </div>
-    </div>
-</section>
 
-<!-- ===========================================
-     SLIDE 5: PRIMITIVES OVERVIEW
-     =========================================== -->
+<!-- ================================================
+     SLIDE 6 — THE PRIMITIVES OVERVIEW (05)
+     ================================================ -->
 <section class="slide" data-slide="5">
     <span class="section-number">05</span>
+
     <div class="slide-content">
         <h2 class="reveal">The Primitives</h2>
-        <p class="reveal" style="max-width: 500px; margin-top: clamp(0.3rem, 0.5vh, 0.5rem);">Four building blocks that make OpenClaw actually useful — not just chatty.</p>
+        <p class="reveal" style="max-width: 50ch; margin-top: clamp(0.3rem, 0.5vh, 0.4rem);">
+            Four building blocks that make OpenClaw actually useful — not just chatty.
+        </p>
         <div class="primitives-grid">
             <div class="primitive-card reveal">
                 <div class="icon">💬</div>
                 <h3>Sessions</h3>
-                <p>Persistent conversations with memory. OpenClaw remembers context across messages, days, and projects. No more re-explaining.</p>
+                <p>Persistent conversations with memory. Knows your preferences, past decisions, project state. No more re-explaining.</p>
             </div>
             <div class="primitive-card reveal">
                 <div class="icon">🌐</div>
                 <h3>Browser Use</h3>
-                <p>OpenClaw can open a real browser, navigate sites, fill forms, scrape data, take screenshots. Full web autonomy.</p>
+                <p>Open a real browser, navigate sites, fill forms, scrape data, take screenshots. Full web autonomy.</p>
             </div>
             <div class="primitive-card reveal">
                 <div class="icon">⚡</div>
                 <h3>Skills</h3>
-                <p>Reusable instruction sets — like giving your AI employee an SOP. "Post to Twitter," "Generate a report," "Deploy to prod."</p>
+                <p>Reusable instruction sets. Like giving your AI an SOP. Same quality, every time, forever.</p>
             </div>
             <div class="primitive-card reveal">
                 <div class="icon">⏰</div>
                 <h3>Cron Jobs</h3>
-                <p>Schedule recurring tasks. Daily standup summaries, weekly metric pulls, hourly feed checks — it runs while you sleep.</p>
+                <p>Schedule recurring tasks. Runs while you sleep. Reports back when done.</p>
             </div>
         </div>
     </div>
 </section>
 
-<!-- ===========================================
-     SLIDE 6: DEEP DIVE — SESSIONS
-     =========================================== -->
+
+<!-- ================================================
+     SLIDE 7 — SESSIONS DEEP DIVE (Primitive 01)
+     ================================================ -->
 <section class="slide" data-slide="6">
     <span class="section-number">06</span>
+
     <div class="slide-content">
         <div class="card-layout">
+
+            <!-- LEFT -->
             <div>
                 <p class="subtitle reveal">Primitive 01</p>
-                <h2 class="reveal" style="margin-top: clamp(0.3rem, 0.5vh, 0.5rem);">Sessions</h2>
-                <ul class="content-list" style="margin-top: clamp(1rem, 2vh, 1.5rem);">
+                <h2 class="reveal" style="margin-top: clamp(0.2rem, 0.4vh, 0.4rem);">Sessions</h2>
+                <ul class="content-list">
                     <li class="reveal">Every chat thread is a session with persistent memory</li>
-                    <li class="reveal">OpenClaw reads daily memory files and a long-term knowledge base</li>
-                    <li class="reveal">Knows your preferences, past decisions, and project state</li>
-                    <li class="reveal">Works across WhatsApp, Discord, Telegram, web — same brain</li>
+                    <li class="reveal">Reads your long-term knowledge base + today's context at session start</li>
+                    <li class="reveal">Knows your preferences, past decisions, current projects</li>
+                    <li class="reveal">Works across Signal, WhatsApp, Telegram, web — same brain</li>
                 </ul>
             </div>
+
+            <!-- RIGHT: File tree card -->
             <div class="signal-card reveal-scale" style="align-self: center;">
-                <h3 style="font-size: clamp(0.8rem, 1.2vw, 1rem); margin-bottom: 0.75em;">Session Memory Stack</h3>
-                <p style="font-size: var(--small-size);">📁 &nbsp;SOUL.md — personality & rules</p>
-                <p style="font-size: var(--small-size); margin-top: 0.4em;">📁 &nbsp;MEMORY.md — long-term knowledge</p>
-                <p style="font-size: var(--small-size); margin-top: 0.4em;">📁 &nbsp;memory/daily.md — today's context</p>
-                <p style="font-size: var(--small-size); margin-top: 0.4em;">📁 &nbsp;USER.md — who you are</p>
-                <p style="font-size: var(--small-size); margin-top: 0.6em; font-weight: 600;">= Feels like talking to someone who <em style="color: var(--text-on-card);">knows</em> you</p>
+                <div class="file-tree-title">Session Memory Stack</div>
+                <div class="file-tree">
+                    <div class="file-tree-row">
+                        <span class="file-tree-name">📁 SOUL.md</span>
+                        <span class="file-tree-desc">personality + tone</span>
+                    </div>
+                    <div class="file-tree-row">
+                        <span class="file-tree-name">📁 MEMORY.md</span>
+                        <span class="file-tree-desc">long-term knowledge</span>
+                    </div>
+                    <div class="file-tree-row">
+                        <span class="file-tree-name">📁 USER.md</span>
+                        <span class="file-tree-desc">who you are</span>
+                    </div>
+                    <div class="file-tree-row">
+                        <span class="file-tree-name">📁 memory/</span>
+                        <span class="file-tree-desc"></span>
+                    </div>
+                    <div class="file-tree-row indent">
+                        <span class="file-tree-name">└ 2026-03-08.md</span>
+                        <span class="file-tree-desc">today's context</span>
+                    </div>
+                </div>
+                <div class="file-tree-footer">= Talks to you like someone who already knows you</div>
             </div>
+
         </div>
     </div>
 </section>
 
-<!-- ===========================================
-     SLIDE 7: DEEP DIVE — SKILLS & BROWSER
-     =========================================== -->
+
+<!-- ================================================
+     SLIDE 8 — SKILLS DEEP DIVE (Primitive 02)  ⭐ NEW
+     ================================================ -->
 <section class="slide" data-slide="7">
     <span class="section-number">07</span>
+
     <div class="slide-content">
         <div class="card-layout">
+
+            <!-- LEFT -->
             <div>
-                <p class="subtitle reveal">Primitive 02 & 03</p>
-                <h2 class="reveal" style="margin-top: clamp(0.3rem, 0.5vh, 0.5rem);">Skills &<br>Browser Use</h2>
-                <ul class="content-list" style="margin-top: clamp(1rem, 2vh, 1.5rem);">
-                    <li class="reveal"><strong style="color: #fff;">Skills</strong> are markdown SOPs your AI follows — deterministic, reusable, shareable</li>
-                    <li class="reveal">Example: "Write a LinkedIn post from this transcript" — same quality every time</li>
-                    <li class="reveal"><strong style="color: #fff;">Browser Use</strong> gives OpenClaw a full Chromium instance</li>
-                    <li class="reveal">Navigate, click, screenshot, extract — real web tasks, hands-free</li>
+                <p class="subtitle reveal">Primitive 02</p>
+                <h2 class="reveal" style="margin-top: clamp(0.2rem, 0.4vh, 0.4rem);">Skills</h2>
+                <ul class="content-list">
+                    <li class="reveal">Skills are markdown files — plain text SOPs your AI reads and follows</li>
+                    <li class="reveal">Deterministic: same input, same quality output, every time</li>
+                    <li class="reveal">Composable: skills call other skills. Your AI compounds.</li>
+                    <li class="reveal">Eric's 70 skills are public on GitHub</li>
                 </ul>
             </div>
-            <div style="display: flex; flex-direction: column; gap: clamp(0.75rem, 1.5vh, 1rem); align-self: center;">
-                <div class="primitive-card reveal" style="border-color: var(--accent);">
-                    <h3 style="font-size: clamp(0.75rem, 1.1vw, 0.95rem);">Skill Example</h3>
-                    <p style="font-family: 'Space Grotesk', monospace; font-size: var(--small-size); margin-top: 0.4em; color: rgba(255,255,255,0.6);">
-                        /skill social-post<br>
-                        → reads transcript<br>
-                        → extracts key insight<br>
-                        → writes post in your voice<br>
-                        → formats for platform
-                    </p>
+
+            <!-- RIGHT: Two stacked skill cards -->
+            <div class="skill-cards-stack reveal-scale">
+
+                <div class="skill-card">
+                    <div class="skill-card-title">Eric's skills</div>
+                    <div class="skill-card-code">deploy-bloom         <span class="arrow">→</span> runs full deploy pipeline
+fix-sentry-issues    <span class="arrow">→</span> scans prod, opens PRs
+market-daily-briefing <span class="arrow">→</span> 10am Signal + tweet
+content-pipeline     <span class="arrow">→</span> research → draft → publish
+tweet-ideas          <span class="arrow">→</span> 10-20 tweets from a topic
+video-production     <span class="arrow">→</span> animations + reels</div>
                 </div>
-                <div class="primitive-card reveal" style="border-color: var(--accent);">
-                    <h3 style="font-size: clamp(0.75rem, 1.1vw, 0.95rem);">Browser Example</h3>
-                    <p style="font-family: 'Space Grotesk', monospace; font-size: var(--small-size); margin-top: 0.4em; color: rgba(255,255,255,0.6);">
-                        "Check Product Hunt for<br>
-                        &nbsp;trending AI tools today"<br>
-                        → opens browser<br>
-                        → scrapes top 10<br>
-                        → sends summary in chat
-                    </p>
+
+                <div class="skill-card">
+                    <div class="skill-card-title">Skill anatomy</div>
+                    <div class="skill-card-code">/skills/deploy-bloom/SKILL.md
+<span class="arrow">→</span> confirms version with Eric
+<span class="arrow">→</span> runs bloom-updater pipeline
+<span class="arrow">→</span> runs QA gates
+<span class="arrow">→</span> reports status to Signal</div>
                 </div>
+
             </div>
+
         </div>
     </div>
 </section>
 
-<!-- ===========================================
-     SLIDE 8: DEEP DIVE — CRON
-     =========================================== -->
+
+<!-- ================================================
+     SLIDE 9 — BROWSER USE DEEP DIVE (Primitive 03)
+     ================================================ -->
 <section class="slide" data-slide="8">
     <span class="section-number">08</span>
-    <div class="slide-content" style="max-width: 800px;">
-        <p class="subtitle reveal">Primitive 04</p>
-        <h2 class="reveal" style="margin-top: clamp(0.3rem, 0.5vh, 0.5rem);">Cron Jobs</h2>
-        <p class="reveal" style="margin-top: clamp(0.5rem, 1vh, 1rem); max-width: 550px;">
-            Schedule anything. OpenClaw wakes up on a timer, does the work, and reports back. You set it and forget it.
-        </p>
-        <ul class="content-list" style="margin-top: clamp(1rem, 2vh, 1.5rem);">
-            <li class="reveal"><strong style="color:#fff;">Every morning at 8am</strong> — "Summarize my email inbox and calendar for today"</li>
-            <li class="reveal"><strong style="color:#fff;">Every Friday at 5pm</strong> — "Pull weekly metrics from our dashboard and post to Slack"</li>
-            <li class="reveal"><strong style="color:#fff;">Every 2 hours</strong> — "Check Twitter mentions and flag anything that needs a reply"</li>
-            <li class="reveal"><strong style="color:#fff;">One-shot timer</strong> — "Remind me in 20 minutes to join the standup"</li>
-        </ul>
-    </div>
-</section>
 
-<!-- ===========================================
-     SLIDE 9: DEMO — SOCIAL POST SKILLS
-     =========================================== -->
-<section class="slide demo-slide" data-slide="9">
-    <div class="ambient-glow glow-orange" style="top: 50%; left: 50%; transform: translate(-50%, -50%);"></div>
     <div class="slide-content">
-        <div class="demo-badge reveal">Live Demo</div>
-        <h2 class="reveal">Social Post<br>Skills</h2>
-        <p class="demo-subtitle reveal">Two skills, two platforms — same transcript, tailored output</p>
+        <div class="card-layout">
+
+            <!-- LEFT -->
+            <div>
+                <p class="subtitle reveal">Primitive 03</p>
+                <h2 class="reveal" style="margin-top: clamp(0.2rem, 0.4vh, 0.4rem);">Browser Use</h2>
+                <ul class="content-list">
+                    <li class="reveal">OpenClaw controls a full Chromium browser — same as you would</li>
+                    <li class="reveal">Navigate, click, fill forms, take screenshots, extract data</li>
+                    <li class="reveal">Logs into sites, monitors pages, scrapes anything public</li>
+                    <li class="reveal">Reports findings directly to your chat</li>
+                </ul>
+            </div>
+
+            <!-- RIGHT: Two stacked cards -->
+            <div class="skill-cards-stack reveal-scale">
+
+                <div class="skill-card">
+                    <div class="skill-card-title">Research</div>
+                    <div class="skill-card-code">"Check Product Hunt for trending AI tools"
+<span class="arrow">→</span> opens browser
+<span class="arrow">→</span> scrapes top 10
+<span class="arrow">→</span> sends summary in chat</div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-card-title">Review</div>
+                    <div class="skill-card-code">"Screenshot the Bloom App Store page
+ and tell me what to fix"
+<span class="arrow">→</span> navigates App Store
+<span class="arrow">→</span> captures screenshot
+<span class="arrow">→</span> analysis delivered</div>
+                </div>
+
+            </div>
+
+        </div>
     </div>
 </section>
 
-<!-- ===========================================
-     SLIDE 10: DEMO — PROMPT TO PROTOTYPE
-     =========================================== -->
-<section class="slide demo-slide" data-slide="10">
-    <div class="ambient-glow glow-deep" style="top: 50%; left: 50%; transform: translate(-50%, -50%);"></div>
-    <div class="slide-content">
-        <div class="demo-badge reveal">Live Demo</div>
-        <h2 class="reveal">Prompt to<br>Prototype</h2>
-        <p class="demo-subtitle reveal">From a text description to a working UI — in one message</p>
-    </div>
-</section>
 
-<!-- ===========================================
-     SLIDE 11: DEMO — TWITTER FEED
-     =========================================== -->
-<section class="slide demo-slide"data-slide="11"">
-    <div class="ambient-glow glow-orange" style="top: 50%; left: 50%; transform: translate(-50%, -50%);"></div>
-    <div class="slide-content">
-        <div class="demo-badge reveal">Live Demo</div>
-        <h2 class="reveal">Summarize<br>My Twitter<br>Feed</h2>
-        <p class="demo-subtitle reveal">Browser use + curation — OpenClaw reads so you don't have to</p>
-    </div>
-</section>
-
-<!-- ===========================================
-     SLIDE 12: WHY PMs SHOULD CARE
-     =========================================== -->
-<section class="slide"data-slide="12"">
+<!-- ================================================
+     SLIDE 10 — CRON JOBS DEEP DIVE (Primitive 04)  ⭐ NEW
+     ================================================ -->
+<section class="slide" data-slide="9">
     <span class="section-number">09</span>
+
+    <div class="slide-content">
+        <div class="cron-layout">
+
+            <!-- LEFT (narrower) -->
+            <div>
+                <p class="subtitle reveal">Primitive 04</p>
+                <h2 class="reveal" style="margin-top: clamp(0.2rem, 0.4vh, 0.4rem);">Cron Jobs</h2>
+                <p class="reveal" style="margin-top: clamp(0.6rem, 1.2vh, 1rem); line-height: 1.65;">
+                    Schedule anything. OpenClaw wakes up on a timer, does the work, and reports back. You set it and forget it.
+                </p>
+                <p class="reveal" style="margin-top: clamp(0.5rem, 0.8vh, 0.75rem); font-size: var(--small-size); color: var(--color-text-muted);">
+                    This is Eric's actual cron schedule — runs every day.
+                </p>
+            </div>
+
+            <!-- RIGHT (wider): Cron schedule -->
+            <div class="cron-card reveal-scale">
+                <div class="cron-schedule">
+                    <div class="cron-row">
+                        <span class="cron-time">2:00 AM</span>
+                        <span class="cron-days">nightly</span>
+                        <span class="cron-task">memory-maintenance</span>
+                    </div>
+                    <div class="cron-row">
+                        <span class="cron-time">3:00 AM</span>
+                        <span class="cron-days">Mon–Fri</span>
+                        <span class="cron-task">content pipeline → Substack drafts</span>
+                    </div>
+                    <div class="cron-row">
+                        <span class="cron-time">7:00 AM</span>
+                        <span class="cron-days">Tue/Thu/Sat</span>
+                        <span class="cron-task">TikTok slideshow pipeline</span>
+                    </div>
+                    <div class="cron-row">
+                        <span class="cron-time">8:00 AM</span>
+                        <span class="cron-days">Mon</span>
+                        <span class="cron-task">earnings cards → Twitter</span>
+                    </div>
+                    <div class="cron-row">
+                        <span class="cron-time">9:00 AM</span>
+                        <span class="cron-days">Mon</span>
+                        <span class="cron-task">content performance report → Signal</span>
+                    </div>
+                    <div class="cron-row">
+                        <span class="cron-time">9AM+2PM</span>
+                        <span class="cron-days">Mon–Fri</span>
+                        <span class="cron-task">insider trades → Twitter</span>
+                    </div>
+                    <div class="cron-row">
+                        <span class="cron-time">10:00 AM</span>
+                        <span class="cron-days">Mon–Fri</span>
+                        <span class="cron-task">market briefing → Signal + Twitter</span>
+                    </div>
+                    <div class="cron-row">
+                        <span class="cron-time">6:00 PM</span>
+                        <span class="cron-days">daily</span>
+                        <span class="cron-task">Twitter feed digest → Signal</span>
+                    </div>
+                </div>
+                <div class="cron-caption">Eric doesn't touch any of this.</div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ================================================
+     SLIDE 11 — DEMO 1
+     ================================================ -->
+<section class="slide demo-slide" data-slide="10">
+    <div class="ambient-glow glow-center"></div>
+    <div class="slide-content">
+        <div class="demo-badge reveal">Live Demo 01</div>
+        <h2 class="reveal">Skills creating<br>animations +<br>compelling content</h2>
+        <p class="demo-subtitle reveal">video-production + visual-design — from a text prompt to a rendered asset</p>
+        <img src="images/slide11-final.jpg" class="reveal" alt="Vending machine content generation" style="max-width: min(70vw, 600px); max-height: min(38vh, 280px); object-fit:contain; border-radius: clamp(8px,1.5vw,16px); margin-top: clamp(1rem,2vh,1.5rem);">
+    </div>
+</section>
+
+
+<!-- ================================================
+     SLIDE 12 — DEMO 2
+     ================================================ -->
+<section class="slide demo-slide" data-slide="11">
+    <div class="ambient-glow glow-center"></div>
+    <div class="slide-content">
+        <div class="demo-badge reveal">Live Demo 02</div>
+        <h2 class="reveal">Build a website<br>on the fly</h2>
+        <p class="demo-subtitle reveal">One message → interactive page → live link delivered to chat</p>
+        <img src="images/slide12-final.jpg" class="reveal" alt="Magic website creation illustration" style="max-width: min(70vw, 600px); max-height: min(40vh, 300px); object-fit:contain; border-radius: clamp(8px,1.5vw,16px); margin-top: clamp(1rem,2vh,1.5rem);">
+    </div>
+</section>
+
+
+<!-- ================================================
+     SLIDE 13 — DEMO 3
+     ================================================ -->
+<section class="slide demo-slide" data-slide="12">
+    <div class="ambient-glow glow-center"></div>
+    <div class="slide-content">
+        <div class="demo-badge reveal">Live Demo 03</div>
+        <h2 class="reveal">Summarize<br>my Twitter<br>feed</h2>
+        <p class="demo-subtitle reveal">Browser use + curation — OpenClaw reads Twitter so you don't have to</p>
+        <img src="images/slide13-final.jpg" class="reveal" alt="Social media into clean digest" style="max-width: min(70vw, 600px); max-height: min(38vh, 280px); object-fit:contain; border-radius: clamp(8px,1.5vw,16px); margin-top: clamp(1rem,2vh,1.5rem);">
+    </div>
+</section>
+
+
+<!-- ================================================
+     SLIDE 14 — WHY THIS MATTERS FOR PMs (09)
+     ================================================ -->
+<section class="slide" data-slide="13">
+    <span class="section-number">09</span>
+
     <div class="slide-content">
         <h2 class="reveal">Why this<br>matters for PMs</h2>
-        <ul class="content-list" style="margin-top: clamp(1.5rem, 3vh, 2.5rem); max-width: 650px;">
-            <li class="reveal"><strong style="color:#fff;">Prototype faster</strong> — go from idea to clickable prototype in minutes, not sprints</li>
-            <li class="reveal"><strong style="color:#fff;">Automate the grind</strong> — status updates, metric pulls, competitive monitoring run on autopilot</li>
-            <li class="reveal"><strong style="color:#fff;">Stay in flow</strong> — fire off tasks from your phone and context-switch back to the meeting</li>
-            <li class="reveal"><strong style="color:#fff;">Compound leverage</strong> — skills build on skills; your AI gets more capable the more you use it</li>
-            <li class="reveal"><strong style="color:#fff;">Ship side projects</strong> — that internal tool you never had eng bandwidth for? Now you do</li>
+        <ul class="content-list" style="margin-top: clamp(1.25rem, 2.5vh, 2rem); max-width: 640px;">
+            <li class="reveal"><strong>Prototype faster</strong> — from idea to clickable in minutes, not sprint cycles</li>
+            <li class="reveal"><strong>Automate the grind</strong> — status updates, metric pulls, competitive monitoring on autopilot</li>
+            <li class="reveal"><strong>Stay in flow</strong> — fire off tasks from your phone, context-switch back to the meeting</li>
+            <li class="reveal"><strong>Compound leverage</strong> — skills build on skills. Your AI gets more capable the more you use it.</li>
+            <li class="reveal"><strong>Ship what you never had eng bandwidth for</strong> — that internal tool? Now you can build it.</li>
         </ul>
     </div>
 </section>
 
-<!-- ===========================================
-     SLIDE 13: GETTING STARTED
-     =========================================== -->
-<section class="slide"data-slide="13"">
+
+<!-- ================================================
+     SLIDE 15 — GETTING STARTED (10)
+     ================================================ -->
+<section class="slide" data-slide="14">
     <span class="section-number">10</span>
+
     <div class="slide-content">
         <h2 class="reveal">Getting<br>started</h2>
-        <div class="primitives-grid" style="max-width: 700px; margin-top: clamp(1.5rem, 3vh, 2rem);">
+        <div class="primitives-grid" style="margin-top: clamp(1rem, 2vh, 1.75rem); max-width: 720px;">
             <div class="primitive-card reveal">
                 <div class="icon">1️⃣</div>
                 <h3>Install</h3>
-                <p>Clone the repo, run the setup script. Works on Mac, Linux, or remote server.</p>
+                <p><code style="background: var(--color-bg-card); padding: 0.1em 0.4em; border-radius: 4px; font-size: 0.9em; color: var(--color-text-primary);">npm install -g clawdbot</code><br>Works on Mac and Linux.</p>
             </div>
             <div class="primitive-card reveal">
                 <div class="icon">2️⃣</div>
                 <h3>Connect</h3>
-                <p>Link your WhatsApp, Discord, or preferred chat interface. That's your cockpit.</p>
+                <p>Link Signal, WhatsApp, or Telegram. That's your cockpit.</p>
             </div>
             <div class="primitive-card reveal">
                 <div class="icon">3️⃣</div>
@@ -864,33 +1380,37 @@
             <div class="primitive-card reveal">
                 <div class="icon">4️⃣</div>
                 <h3>Delegate</h3>
-                <p>Start small — a daily summary, a social post skill. Then go bigger.</p>
+                <p>Start small: a daily summary, one skill. Then go bigger.</p>
             </div>
         </div>
     </div>
 </section>
 
-<!-- ===========================================
-     SLIDE 14: CLOSING
-     =========================================== -->
-<section class="slide closing-slide"data-slide="14"">
+
+<!-- ================================================
+     SLIDE 16 — CLOSING
+     ================================================ -->
+<section class="slide closing-slide" data-slide="15">
     <div class="ambient-glow glow-orange"></div>
     <div class="ambient-glow glow-deep"></div>
+
     <div class="slide-content">
-        <p class="subtitle reveal" style="margin-bottom: clamp(0.5rem, 1vh, 1rem);">Thank You</p>
-        <h2 class="reveal" style="font-size: var(--title-size);">Start<br>delegating.</h2>
-        <p class="reveal" style="margin-top: clamp(1rem, 2vh, 1.5rem); color: var(--text-secondary); max-width: 450px; margin-left: auto; margin-right: auto;">
-            The best PMs don't do more work.<br>They build systems that do the work for them.
+        <p class="subtitle reveal" style="margin-bottom: clamp(0.5rem, 1vh, 0.75rem);">Thank You</p>
+        <h1 class="reveal" style="font-size: var(--title-size);">Start<br>delegating.</h1>
+        <p class="reveal" style="margin-top: clamp(0.75rem, 1.5vh, 1.25rem); color: var(--text-secondary); max-width: 42ch; margin-left: auto; margin-right: auto; line-height: 1.65;">
+            The best PMs don't do more work. They build systems that do the work for them.
         </p>
         <div class="closing-links reveal">
-            <a href="https://github.com/openclaw" target="_blank">GitHub</a>
-            <a href="https://maven.com" target="_blank">Maven Course</a>
+            <a href="https://github.com/clawdbot/clawdbot" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://maven.com" target="_blank" rel="noopener">Maven Course</a>
         </div>
-        <p class="reveal" style="margin-top: clamp(1.5rem, 3vh, 2.5rem); font-size: var(--small-size); color: rgba(255,255,255,0.3);">
+        <p class="reveal" style="margin-top: clamp(1.25rem, 2.5vh, 2rem); font-size: var(--small-size); color: var(--color-text-muted);">
             Aman Khan &nbsp;·&nbsp; Eric Xiao &nbsp;·&nbsp; Maven 2026
         </p>
     </div>
 </section>
+
+
 
 <script>
     /* ===========================================
@@ -910,11 +1430,12 @@
             this.setupNavDots();
             this.setupWheelNav();
 
-            // Mark first slide visible
+            // Mark first slide visible immediately
             this.slides[0].classList.add('visible');
+            this.updateProgressBar();
         }
 
-        /* --- Intersection Observer for reveal animations --- */
+        /* --- Intersection Observer for reveal animations + state tracking --- */
         setupIntersectionObserver() {
             const observer = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
@@ -925,7 +1446,6 @@
                             this.currentSlide = idx;
                             this.updateNavDots();
                             this.updateProgressBar();
-                            this.updateBreadcrumbs();
                         }
                     }
                 });
@@ -934,73 +1454,84 @@
             this.slides.forEach(slide => observer.observe(slide));
         }
 
-        /* --- Keyboard: arrows, space, page up/down --- */
+        /* --- Keyboard: arrows, space, page up/down, home/end --- */
         setupKeyboardNav() {
             document.addEventListener('keydown', (e) => {
-                if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
-                    e.preventDefault();
-                    this.goToSlide(this.currentSlide + 1);
-                } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft' || e.key === 'PageUp') {
-                    e.preventDefault();
-                    this.goToSlide(this.currentSlide - 1);
-                } else if (e.key === 'Home') {
-                    e.preventDefault();
-                    this.goToSlide(0);
-                } else if (e.key === 'End') {
-                    e.preventDefault();
-                    this.goToSlide(this.totalSlides - 1);
+                switch (e.key) {
+                    case 'ArrowDown':
+                    case 'ArrowRight':
+                    case ' ':
+                    case 'PageDown':
+                        e.preventDefault();
+                        this.goToSlide(this.currentSlide + 1);
+                        break;
+                    case 'ArrowUp':
+                    case 'ArrowLeft':
+                    case 'PageUp':
+                        e.preventDefault();
+                        this.goToSlide(this.currentSlide - 1);
+                        break;
+                    case 'Home':
+                        e.preventDefault();
+                        this.goToSlide(0);
+                        break;
+                    case 'End':
+                        e.preventDefault();
+                        this.goToSlide(this.totalSlides - 1);
+                        break;
                 }
             });
         }
 
-        /* --- Touch/swipe support --- */
+        /* --- Touch / swipe support --- */
         setupTouchNav() {
             let startY = 0;
+            let startX = 0;
             document.addEventListener('touchstart', (e) => {
                 startY = e.touches[0].clientY;
+                startX = e.touches[0].clientX;
             }, { passive: true });
             document.addEventListener('touchend', (e) => {
-                const diff = startY - e.changedTouches[0].clientY;
-                if (Math.abs(diff) > 50) {
-                    this.goToSlide(this.currentSlide + (diff > 0 ? 1 : -1));
+                const diffY = startY - e.changedTouches[0].clientY;
+                const diffX = startX - e.changedTouches[0].clientX;
+                // Only trigger on predominantly vertical swipes
+                if (Math.abs(diffY) > Math.abs(diffX) && Math.abs(diffY) > 50) {
+                    this.goToSlide(this.currentSlide + (diffY > 0 ? 1 : -1));
                 }
             }, { passive: true });
         }
 
-        /* --- Mouse wheel navigation --- */
+        /* --- Mouse wheel navigation (debounced) --- */
         setupWheelNav() {
-            let timeout;
+            let lastWheel = 0;
             document.addEventListener('wheel', (e) => {
-                if (this.isScrolling) return;
-                clearTimeout(timeout);
-                timeout = setTimeout(() => {
-                    if (Math.abs(e.deltaY) > 30) {
-                        this.isScrolling = true;
-                        this.goToSlide(this.currentSlide + (e.deltaY > 0 ? 1 : -1));
-                        setTimeout(() => { this.isScrolling = false; }, 800);
-                    }
-                }, 50);
+                const now = Date.now();
+                if (now - lastWheel < 300) return;
+                if (Math.abs(e.deltaY) > 20) {
+                    lastWheel = now;
+                    this.goToSlide(this.currentSlide + (e.deltaY > 0 ? 1 : -1));
+                }
             }, { passive: true });
         }
 
-        /* --- Navigate to slide --- */
+        /* --- Navigate to a slide by index --- */
         goToSlide(index) {
             if (index < 0 || index >= this.totalSlides) return;
             this.currentSlide = index;
-            this.slides[index].scrollIntoView({ behavior: 'smooth' });
+            this.slides[index].scrollIntoView({ behavior: 'instant' });
         }
 
         /* --- Progress bar --- */
         setupProgressBar() {
             this.progressBar = document.getElementById('progressBar');
-            this.updateProgressBar();
         }
         updateProgressBar() {
+            if (!this.progressBar) return;
             const pct = ((this.currentSlide + 1) / this.totalSlides) * 100;
-            if (this.progressBar) this.progressBar.style.width = pct + '%';
+            this.progressBar.style.width = pct + '%';
         }
 
-        /* --- Navigation dots --- */
+        /* --- Navigation dots (one per slide) --- */
         setupNavDots() {
             const nav = document.getElementById('navDots');
             if (!nav) return;
@@ -1016,20 +1547,8 @@
             const dots = document.querySelectorAll('.nav-dots .dot');
             dots.forEach((d, i) => d.classList.toggle('active', i === this.currentSlide));
         }
-
-        /* --- Breadcrumb bars per slide --- */
-        updateBreadcrumbs() {
-            document.querySelectorAll('.slide-nav').forEach(nav => {
-                const slideEl = nav.closest('.slide');
-                const slideIdx = Array.from(this.slides).indexOf(slideEl);
-                nav.querySelectorAll('span').forEach((bar, i) => {
-                    bar.classList.toggle('active', i <= slideIdx);
-                });
-            });
-        }
     }
 
-    // Boot
     document.addEventListener('DOMContentLoaded', () => {
         new SlidePresentation();
     });
